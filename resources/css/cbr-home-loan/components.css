@@ -1,0 +1,172 @@
+@layer components {
+    .hl-site {
+        --hl-accent: #047857;
+    }
+
+    .hl-header {
+        @apply shadow-sm;
+    }
+
+    .hl-nav-link {
+        @apply transition hover:text-gold-600 whitespace-nowrap;
+    }
+
+    .hl-dropdown-link {
+        @apply block px-4 py-2.5 text-sm text-navy-800 hover:bg-slate-50 transition;
+    }
+
+    .hl-dropdown-link--accent {
+        @apply text-gold-600 font-semibold;
+    }
+
+    .hl-btn {
+        @apply inline-flex items-center justify-center px-6 py-3 text-sm font-semibold rounded-lg transition;
+    }
+
+    .hl-btn--primary {
+        @apply bg-navy-900 text-white hover:bg-navy-800 shadow-md shadow-navy-900/10;
+    }
+
+    .hl-btn--gold {
+        @apply bg-gold-500 text-navy-950 hover:bg-gold-400;
+    }
+
+    .hl-btn--outline {
+        @apply border border-white/30 text-white hover:bg-white/10;
+    }
+
+    .hl-btn--outline-dark {
+        @apply border border-navy-900/20 text-navy-900 hover:bg-navy-900 hover:text-white;
+    }
+
+    .hl-section {
+        @apply py-16 md:py-20;
+    }
+
+    .hl-section--muted {
+        @apply bg-slate-50;
+    }
+
+    .hl-section--dark {
+        @apply bg-navy-950 text-white;
+    }
+
+    .hl-container {
+        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    }
+
+    .hl-eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.2em] text-gold-500 mb-3;
+    }
+
+    .hl-heading {
+        @apply font-serif text-3xl md:text-4xl font-semibold text-navy-900 leading-tight;
+    }
+
+    .hl-section--dark .hl-heading {
+        @apply text-white;
+    }
+
+    .hl-subtext {
+        @apply mt-4 text-slate-600 leading-relaxed max-w-2xl;
+    }
+
+    .hl-section--dark .hl-subtext {
+        @apply text-slate-300;
+    }
+
+    .hl-card {
+        @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg;
+    }
+
+    .hl-card__icon {
+        @apply w-11 h-11 rounded-xl bg-gold-500/10 text-gold-600 flex items-center justify-center mb-4;
+    }
+
+    .hl-card__title {
+        @apply font-serif text-lg font-semibold text-navy-900;
+    }
+
+    .hl-card__text {
+        @apply mt-2 text-sm text-slate-600 leading-relaxed;
+    }
+
+    .hl-card__link {
+        @apply inline-block mt-4 text-sm font-semibold text-gold-600 hover:text-gold-500 transition;
+    }
+
+    .hl-footer-link {
+        @apply hover:text-gold-400 transition;
+    }
+
+    .hl-hero {
+        @apply relative overflow-hidden bg-navy-950 text-white;
+    }
+
+    .hl-hero__mesh {
+        background:
+            radial-gradient(ellipse 70% 50% at 50% -10%, rgba(201, 162, 39, 0.15), transparent),
+            linear-gradient(180deg, #0a1628 0%, #071018 100%);
+        @apply absolute inset-0 pointer-events-none;
+    }
+
+    .hl-hero__content {
+        @apply relative hl-container py-20 md:py-28;
+    }
+
+    .hl-hero__title {
+        @apply font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight max-w-3xl;
+    }
+
+    .hl-hero__lead {
+        @apply mt-6 text-lg text-slate-300 max-w-2xl leading-relaxed;
+    }
+
+    .hl-process-step {
+        @apply relative flex gap-4;
+    }
+
+    .hl-process-step__num {
+        @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold-500 text-navy-950 text-sm font-bold;
+    }
+
+    .hl-form .hl-label {
+        @apply block text-sm font-medium text-navy-900 mb-1.5;
+    }
+
+    .hl-form .hl-input {
+        @apply w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition;
+    }
+
+    .hl-form .hl-error {
+        @apply mt-1 text-xs text-red-600;
+    }
+
+    .hl-calc-panel {
+        @apply hl-card space-y-5;
+    }
+
+    .hl-calc-result {
+        @apply rounded-xl bg-navy-900 text-white p-6 text-center;
+    }
+
+    .hl-calc-result__value {
+        @apply font-serif text-3xl font-semibold text-gold-400 mt-1;
+    }
+
+    .hl-page-hero {
+        @apply bg-navy-950 text-white py-16 md:py-20 text-center;
+    }
+
+    .hl-page-hero h1 {
+        @apply font-serif text-3xl md:text-4xl;
+    }
+
+    .hl-page-hero p {
+        @apply mt-3 text-slate-300 max-w-2xl mx-auto;
+    }
+
+    .hl-prose {
+        @apply prose prose-slate max-w-none prose-headings:font-serif prose-a:text-gold-600;
+    }
+}

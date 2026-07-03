@@ -1,0 +1,15 @@
+.site-footer {
+    @apply border-t border-navy-800 bg-navy-900 text-surface-100;
+}
+
+.site-footer__heading {
+    @apply mb-4 font-display text-sm font-semibold uppercase tracking-wider text-gold-400;
+}
+
+.site-footer__link {
+    @apply text-sm text-surface-100/80 transition-colors hover:text-gold-400;
+}
+
+.site-footer__bottom {
+    @apply border-t border-white/10 pt-8 text-sm text-surface-100/60;
+}

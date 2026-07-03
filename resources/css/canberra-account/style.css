@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+
+@source '../../views/canberra-account/**/*.blade.php';
+@source '../../views/components/canberra-account/**/*.blade.php';
+@source '../../views/layouts/canberra-account.blade.php';
+@source '../../js/canberra-account/**/*.js';
+
+@theme {
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+
+    --color-navy-950: #060d18;
+    --color-navy-900: #0a1628;
+    --color-navy-800: #0f2341;
+    --color-navy-700: #16325e;
+    --color-gold-600: #a8861f;
+    --color-gold-500: #c9a227;
+    --color-gold-400: #d4b44a;
+    --color-gold-300: #e4cb7a;
+    --color-surface-50: #f8f9fb;
+    --color-surface-100: #f1f3f7;
+    --color-surface-200: #e8ecf2;
+}
+
+@layer base {
+    body {
+        @apply font-sans text-slate-800 bg-white antialiased;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-serif tracking-tight;
+    }
+}
+
+@import '../components/forms.css';

@@ -1,0 +1,12 @@
+@import 'tailwindcss';
+
+@source '../../views/main-site/**/*.blade.php';
+@source '../../views/components/**/*.blade.php';
+@source '../../views/layouts/**/*.blade.php';
+@source '../../js/main-site/**/*.js';
+
+@import '../components/theme.css';
+@import '../components/navbar.css';
+@import '../components/footer.css';
+@import '../components/buttons.css';
+@import '../components/forms.css';

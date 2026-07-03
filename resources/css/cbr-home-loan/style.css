@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+
+@source '../../views/cbr-home-loan/**/*.blade.php';
+@source '../../views/components/cbr-home-loan/**/*.blade.php';
+@source '../../views/layouts/cbr-home-loan.blade.php';
+@source '../../js/cbr-home-loan/**/*.js';
+
+@import '../components/theme.css';
+@import './components.css';

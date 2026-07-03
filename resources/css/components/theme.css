@@ -1,0 +1,252 @@
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+
+    --color-navy-950: #060d18;
+    --color-navy-900: #0a1628;
+    --color-navy-800: #0f2341;
+    --color-navy-700: #16325e;
+    --color-gold-600: #a8861f;
+    --color-gold-500: #c9a227;
+    --color-gold-400: #d4b44a;
+    --color-gold-300: #e4cb7a;
+    --color-surface-50: #f8f9fb;
+    --color-surface-100: #f1f3f7;
+    --color-surface-200: #e8ecf2;
+}
+
+@layer base {
+    body {
+        @apply font-sans text-navy-900;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-display tracking-tight text-navy-900;
+    }
+}
+
+@layer components {
+    .site-canberra-account .site-navbar,
+    .site-cbr-home-loan .site-navbar,
+    .site-cbr-advisory .site-navbar {
+        border-bottom-color: color-mix(in srgb, var(--site-theme) 35%, #e8ecf2);
+    }
+
+    .site-canberra-account .btn-primary,
+    .site-cbr-home-loan .btn-primary,
+    .site-cbr-advisory .btn-primary {
+        background-color: var(--site-theme);
+    }
+
+    .container-site {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .section-padding {
+        @apply py-16 md:py-24;
+    }
+
+    .text-gradient-gold {
+        @apply bg-gradient-to-r from-gold-400 to-gold-600 bg-clip-text text-transparent;
+    }
+
+    .card-premium {
+        @apply rounded-2xl border border-surface-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg md:p-8;
+    }
+
+    .company-card {
+        @apply relative overflow-hidden rounded-2xl border border-surface-200 bg-white shadow-sm transition-all duration-500 ease-out;
+    }
+
+    .company-card:hover {
+        @apply -translate-y-1.5 shadow-xl;
+        border-color: color-mix(in srgb, var(--company-theme) 35%, #e8ecf2);
+    }
+
+    .company-card--hero {
+        @apply rounded-3xl border-white/20 bg-white/95 shadow-2xl shadow-black/25 backdrop-blur-md;
+    }
+
+    .company-card--hero:hover {
+        @apply -translate-y-2 border-white/40 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.45)];
+    }
+
+    .company-card__glow {
+        @apply pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-30;
+        background-color: var(--company-theme);
+    }
+
+    .company-card__accent {
+        @apply absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100;
+        background: linear-gradient(90deg, var(--company-theme), color-mix(in srgb, var(--company-theme) 50%, #c9a227));
+    }
+
+    .company-card__logo-wrap {
+        @apply rounded-xl bg-surface-50/80 px-3 py-2 ring-1 ring-surface-200/80;
+    }
+
+    .company-card__logo {
+        @apply h-9 w-auto max-w-[8.5rem];
+    }
+
+    .company-card__badge {
+        @apply flex h-12 w-12 items-center justify-center rounded-xl text-xs font-bold tracking-wide text-white shadow-lg;
+        background: linear-gradient(135deg, var(--company-theme), color-mix(in srgb, var(--company-theme) 70%, #000));
+        box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--company-theme) 60%, transparent);
+    }
+
+    .company-card__arrow {
+        @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-100 text-slate-400 opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:bg-surface-50 group-hover:text-gold-600 group-hover:opacity-100;
+    }
+
+    .company-card--hero .company-card__arrow {
+        @apply bg-white/80 ring-1 ring-surface-200/60;
+    }
+
+    .company-card__title {
+        @apply font-display text-xl font-semibold tracking-tight text-navy-900 transition-colors duration-300 group-hover:text-gold-600;
+    }
+
+    .company-card__description {
+        @apply mt-3 text-sm leading-relaxed text-slate-600;
+    }
+
+    .company-card--hero .company-card__description {
+        @apply text-slate-500;
+    }
+
+    .company-card__service-item {
+        @apply text-slate-600;
+    }
+
+    .company-card__service-icon {
+        @apply flex h-5 w-5 shrink-0 items-center justify-center rounded-full;
+        background-color: color-mix(in srgb, var(--company-theme) 12%, white);
+        color: var(--company-theme);
+    }
+
+    .company-card__cta {
+        @apply transition-colors duration-300;
+        color: var(--company-theme);
+    }
+
+    .company-card__cta--hero {
+        @apply rounded-xl border border-surface-200/80 bg-surface-50/80 px-4 py-3 group-hover:border-transparent group-hover:text-white;
+    }
+
+    .company-card--hero:hover .company-card__cta--hero {
+        background-color: var(--company-theme);
+        box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--company-theme) 50%, transparent);
+    }
+
+    /* Hero premium */
+    .hero-premium__mesh {
+        background:
+            radial-gradient(ellipse 80% 50% at 50% -20%, rgba(201, 162, 39, 0.18), transparent),
+            radial-gradient(ellipse 60% 40% at 100% 50%, rgba(30, 64, 175, 0.12), transparent),
+            linear-gradient(180deg, #0a1628 0%, #060d18 100%);
+    }
+
+    .hero-premium__orb--gold {
+        background: radial-gradient(circle, rgba(201, 162, 39, 0.35) 0%, transparent 70%);
+    }
+
+    .hero-premium__orb--navy {
+        background: radial-gradient(circle, rgba(30, 58, 95, 0.6) 0%, transparent 70%);
+    }
+
+    .hero-premium__grid {
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 64px 64px;
+    }
+
+    .hero-premium__eyebrow {
+        @apply mb-5 inline-block text-xs font-semibold uppercase tracking-[0.28em] text-gold-400;
+    }
+
+    .hero-premium__eyebrow--light {
+        @apply text-gold-400/90;
+    }
+
+    .hero-premium__title {
+        @apply font-display text-4xl font-semibold leading-[1.1] tracking-tight text-white md:text-5xl lg:text-[3.25rem];
+    }
+
+    .hero-premium__lead {
+        @apply mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/70 md:text-xl;
+    }
+
+    .hero-premium__companies {
+        @apply border-t border-white/10;
+    }
+
+    .hero-premium__companies--lead {
+        @apply border-t-0;
+    }
+
+    .hero-premium--lead {
+        @apply min-h-[calc(100dvh-4.25rem)];
+    }
+
+    .hero-premium--lead .container-site {
+        @apply flex min-h-[inherit] flex-col justify-start py-5 md:py-6 lg:py-8;
+    }
+
+    .hero-premium--lead .hero-premium__companies--lead {
+        @apply flex flex-1 flex-col justify-start pb-6 md:pb-8;
+    }
+
+    .hero-premium--lead .hero-premium__companies-heading {
+        @apply mb-5 md:mb-6;
+    }
+
+    .hero-premium--lead .hero-premium__companies-heading .hero-premium__eyebrow {
+        @apply mb-2;
+    }
+
+    .hero-premium--lead .hero-premium__companies-heading h2 {
+        @apply text-xl md:text-2xl lg:text-[1.75rem];
+    }
+
+    .hero-premium--lead .hero-premium__companies-heading p {
+        @apply mt-2 text-sm leading-snug md:text-base;
+    }
+
+    .hero-premium--lead .company-card--hero > .relative {
+        @apply p-5 lg:p-6;
+    }
+
+    .hero-premium--lead .company-card--hero > .relative > .mb-6 {
+        @apply mb-3;
+    }
+
+    .hero-premium--lead .company-card__badge {
+        @apply h-10 w-10 text-[0.65rem];
+    }
+
+    .hero-premium--lead .company-card__title {
+        @apply text-lg;
+    }
+
+    .hero-premium--lead .company-card__description {
+        @apply mt-2 line-clamp-2 text-xs leading-snug;
+    }
+
+    .hero-premium--lead .company-card__services {
+        @apply space-y-1.5 pt-3;
+    }
+
+    .hero-premium--lead .company-card__service-item {
+        @apply text-xs;
+    }
+
+    .hero-premium--lead .company-card__cta--hero {
+        @apply mt-4 py-2.5;
+    }
+
+    .link-gold {
+        @apply text-gold-600 transition-colors hover:text-gold-500;
+    }
+}
