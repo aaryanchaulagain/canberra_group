@@ -50,6 +50,10 @@
                     @else
                         <li><a href="{{ site_route('about') }}" class="site-navbar__link block py-2 {{ $routeActive('about') }}">{{ __('About') }}</a></li>
                         <li><a href="{{ site_route('services') }}" class="site-navbar__link block py-2 {{ $routeActive('services') }}">{{ __('Services') }}</a></li>
+                        @if ($site === SiteKey::CbrAdvisory)
+                            <li><a href="{{ site_route('team') }}" class="site-navbar__link block py-2 {{ $routeActive('team') }}">{{ __('Team') }}</a></li>
+                            <li><a href="{{ site_route('resources') }}" class="site-navbar__link block py-2 {{ $routeActive('resources') }}">{{ __('Resources') }}</a></li>
+                        @endif
                         <li><a href="{{ site_route('contact') }}" class="site-navbar__link block py-2 {{ $routeActive('contact') }}">{{ __('Contact') }}</a></li>
                         <li class="border-t border-surface-200 pt-2 lg:border-0 lg:pt-0">
                             <a href="{{ site_url('main-site') }}" class="site-navbar__link block py-2 text-gold-600">{{ __('Back to Group') }}</a>

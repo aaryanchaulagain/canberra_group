@@ -22,6 +22,7 @@ class Testimonial extends Model
         'company',
         'review',
         'rating',
+        'image',
         'status',
     ];
 

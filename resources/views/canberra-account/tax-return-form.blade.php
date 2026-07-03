@@ -34,11 +34,42 @@
 
 .tax-legacy-page .tax-hero {
     position: relative;
-    padding: 120px 20px 80px;
+    padding: 72px 20px 80px;
     overflow: hidden;
 }
 
-.tax-legacy-page .tax-hero::before {
+.tax-legacy-page .tax-hero--form {
+    text-align: center;
+}
+
+.tax-legacy-page .tax-container--narrow {
+    max-width: 900px;
+    margin-bottom: 40px;
+}
+
+.tax-legacy-page .tax-hero-title {
+    font-size: 52px;
+    line-height: 1.1;
+    font-weight: 900;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.tax-legacy-page .tax-hero-intro {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.tax-legacy-page .tax-marketing {
+    position: relative;
+    padding: 80px 20px;
+    overflow: hidden;
+}
+
+.tax-legacy-page .tax-marketing::before {
     content: '';
     position: absolute;
     top: -150px;
@@ -50,7 +81,7 @@
     border-radius: 50%;
 }
 
-.tax-legacy-page .tax-hero::after {
+.tax-legacy-page .tax-marketing::after {
     content: '';
     position: absolute;
     bottom: -150px;
@@ -60,6 +91,14 @@
     background: #06b6d430;
     filter: blur(100px);
     border-radius: 50%;
+}
+
+.tax-legacy-page .hero-grid--swapped .hero-card {
+    order: 1;
+}
+
+.tax-legacy-page .hero-grid--swapped > div:last-child {
+    order: 2;
 }
 
 .tax-legacy-page .tax-container {
@@ -208,12 +247,12 @@
 }
 
 .tax-legacy-page .form-section {
-    padding: 40px 20px 120px;
+    padding: 0;
 }
 
 .tax-legacy-page .form-wrapper {
     max-width: 1250px;
-    margin: auto;
+    margin: 0 auto;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 35px;
@@ -285,8 +324,17 @@
         grid-template-columns: 1fr;
     }
 
+    .tax-legacy-page .hero-grid--swapped .hero-card,
+    .tax-legacy-page .hero-grid--swapped > div:last-child {
+        order: unset;
+    }
+
     .tax-legacy-page .tax-heading {
         font-size: 52px;
+    }
+
+    .tax-legacy-page .tax-hero-title {
+        font-size: 40px;
     }
 
     .tax-legacy-page .stats-grid {
@@ -295,13 +343,22 @@
 }
 
 @media (max-width: 768px) {
-    .tax-legacy-page .tax-hero {
-        padding-top: 90px;
+    .tax-legacy-page .tax-hero,
+    .tax-legacy-page .tax-hero--form {
+        padding-top: 56px;
     }
 
     .tax-legacy-page .tax-heading {
         font-size: 40px;
         line-height: 1.15;
+    }
+
+    .tax-legacy-page .tax-hero-title {
+        font-size: 34px;
+    }
+
+    .tax-legacy-page .tax-hero-intro {
+        font-size: 16px;
     }
 
     .tax-legacy-page .hero-text {
@@ -338,35 +395,35 @@
 
 @section('content')
 <div class="tax-legacy-page">
-    <section class="tax-hero">
+    <section class="tax-hero tax-hero--form" id="taxform">
+        <div class="tax-container tax-container--narrow">
+            <h1 class="tax-hero-title">Start Your Tax Return</h1>
+            <p class="tax-hero-intro">
+                Complete the secure online tax return form below. Once submitted, our team will review your information and contact you if any additional details are required before lodgement.
+            </p>
+        </div>
+
         <div class="tax-container">
-            <div class="hero-grid">
-                <div>
-                    <div class="hero-badge">
-                        <span></span>
-                        Australian Tax Return Services
-                    </div>
-
-                    <h1 class="tax-heading">
-                        Fast &amp; Professional
-                        <span class="gradient">Australian Tax Returns</span>
-                    </h1>
-
-                    <p class="hero-text">
-                        Lodge your Australian tax return online with Canberra Accountants.
-                        Simple, secure and fully digital process for individuals, students, employees, contractors and businesses across Australia.
-                    </p>
-
-                    <div class="hero-buttons">
-                        <a href="#taxform" class="hero-btn btn-primary">
-                            Start Your Tax Return
-                        </a>
-                        <a href="{{ site_url('/') }}" class="hero-btn btn-secondary">
-                            Visit Main Website
-                        </a>
-                    </div>
+            <div class="form-wrapper">
+                <div class="jotform-container">
+                    <iframe
+                        id="JotFormIFrame-261412277039051"
+                        title="Tax Return - Canberra Accountants"
+                        onload="window.parent.scrollTo(0,0)"
+                        allowtransparency="true"
+                        allow="geolocation; microphone; camera; fullscreen; payment"
+                        src="https://form.jotform.com/261412277039051"
+                        frameborder="0"
+                        scrolling="no"
+                    ></iframe>
                 </div>
+            </div>
+        </div>
+    </section>
 
+    <section class="tax-marketing">
+        <div class="tax-container">
+            <div class="hero-grid hero-grid--swapped">
                 <div class="hero-card">
                     <h3 class="card-title">Why Choose Canberra Accountants?</h3>
                     <div class="feature-list">
@@ -393,6 +450,32 @@
                         </div>
                     </div>
                 </div>
+
+                <div>
+                    <div class="hero-badge">
+                        <span></span>
+                        Australian Tax Return Services
+                    </div>
+
+                    <h2 class="tax-heading">
+                        Fast &amp; Professional
+                        <span class="gradient">Australian Tax Returns</span>
+                    </h2>
+
+                    <p class="hero-text">
+                        Lodge your Australian tax return online with Canberra Accountants.
+                        Simple, secure and fully digital process for individuals, students, employees, contractors and businesses across Australia.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#taxform" class="hero-btn btn-primary">
+                            Start Your Tax Return
+                        </a>
+                        <a href="{{ site_url('/') }}" class="hero-btn btn-secondary">
+                            Visit Main Website
+                        </a>
+                    </div>
+                </div>
             </div>
 
             <div class="stats-grid">
@@ -408,27 +491,6 @@
                     <h3>Australia</h3>
                     <p>Nationwide Tax Services</p>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="form-section" id="taxform">
-        <div class="form-wrapper">
-            <div class="form-top">
-                <h2>Start Your Tax Return</h2>
-                <p>Complete the secure online tax return form below. Once submitted, our team will review your information and contact you if any additional details are required before lodgement.</p>
-            </div>
-            <div class="jotform-container">
-                <iframe
-                    id="JotFormIFrame-261412277039051"
-                    title="Tax Return - Canberra Accountants"
-                    onload="window.parent.scrollTo(0,0)"
-                    allowtransparency="true"
-                    allow="geolocation; microphone; camera; fullscreen; payment"
-                    src="https://form.jotform.com/261412277039051"
-                    frameborder="0"
-                    scrolling="no"
-                ></iframe>
             </div>
         </div>
     </section>

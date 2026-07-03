@@ -24,6 +24,14 @@ trait StoresContactSubmission
             $message = "Company: {$company}\n\n{$message}";
         }
 
+        if ($businessStage = $request->validated('business_stage')) {
+            $message = "Business stage: {$businessStage}\n\n{$message}";
+        }
+
+        if ($preferredContactMethod = $request->validated('preferred_contact_method')) {
+            $message = "Preferred contact method: {$preferredContactMethod}\n\n{$message}";
+        }
+
         $contact = Contact::query()->create([
             'site_key' => $siteKey,
             'name' => $request->validated('name'),
@@ -36,17 +44,27 @@ trait StoresContactSubmission
 
         app(FormSubmissionLogger::class)->logContact($request, $siteKey, $contact->id);
 
-        $adminEmail = config('notifications.admin_email');
+        $contactId = $contact->id;
+        $ownerEmails = owner_notification_emails($siteKey);
 
-        if (is_string($adminEmail) && $adminEmail !== '') {
-            Mail::to($adminEmail)->send(new ContactFormMail($contact));
-        }
+        dispatch(function () use ($contactId, $ownerEmails): void {
+            $contact = Contact::query()->find($contactId);
 
-        Mail::to($contact->email)->send(new AutoReplyMail(
-            $contact->name,
-            site_config('name'),
-            'contact',
-        ));
+            if (! $contact) {
+                return;
+            }
+
+            if ($ownerEmails !== []) {
+                Mail::to($ownerEmails)->send(new ContactFormMail($contact));
+            }
+
+            Mail::to($contact->email)->send(new AutoReplyMail(
+                $contact->name,
+                $contact->site?->name ?? $contact->site_key,
+                'contact',
+                $contact,
+            ));
+        })->afterResponse();
 
         return redirect()
             ->to(site_route('contact'))

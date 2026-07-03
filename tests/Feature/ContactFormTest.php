@@ -29,7 +29,7 @@ class ContactFormTest extends TestCase
             'phone' => '0400000000',
             'subject' => 'General enquiry',
             'message' => 'I would like more information.',
-            'website' => '',
+            'hp_check' => '',
         ]);
 
         $response->assertRedirect();
@@ -64,10 +64,10 @@ class ContactFormTest extends TestCase
             'name' => 'Spammer',
             'email' => 'spam@example.com',
             'message' => 'Buy now',
-            'website' => 'http://spam.test',
+            'hp_check' => 'http://spam.test',
         ]);
 
-        $response->assertSessionHasErrors('website');
+        $response->assertSessionHasErrors('hp_check');
         $this->assertDatabaseCount('contacts', 0);
     }
 
@@ -77,7 +77,7 @@ class ContactFormTest extends TestCase
             'name' => 'Jane Doe',
             'email' => 'jane@example.com',
             'message' => 'Accounting help needed.',
-            'website' => '',
+            'hp_check' => '',
         ])->assertRedirect();
 
         $this->assertDatabaseHas('contacts', [

@@ -14,9 +14,10 @@ class HomeController extends Controller
     public function __invoke(): View
     {
         return $this->siteView('home', [
-            'services' => $this->publishedServices(limit: 4),
-            'articles' => $this->publishedArticles(limit: 2),
-            'testimonials' => $this->publishedTestimonials(limit: 1),
+            'services' => $this->publishedServices(limit: 6),
+            'articles' => $this->publishedArticles(limit: 3),
+            'testimonials' => $this->publishedTestimonials(limit: 3),
+            'faqs' => $this->publishedFaqs(limit: 4),
         ]);
     }
 }

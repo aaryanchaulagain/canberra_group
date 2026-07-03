@@ -1,54 +1,43 @@
-@extends('layouts.master')
+@extends('layouts.cbr-home-loan')
 
-@section('title', 'Our Services')
-@section('meta_description', 'Home loans, investment finance, refinancing, and loan review services.')
+@section('meta_title', 'Home Loan Services | CBR Home Loan')
+@section('meta_description', 'First home buyer loans, refinancing, investment finance, construction loans and more from CBR Home Loan brokers.')
+@section('canonical', site_url('/services'))
 
 @section('content')
-    <x-ui.page-hero
-        title="Our Services"
-        description="End-to-end mortgage broking services for every stage of your property journey."
-        :breadcrumbs="[__('Home') => site_route('home'), __('Services') => null]"
-    />
+    <section class="hl-page-hero">
+        <div class="hl-container">
+            <h1>Loan Services</h1>
+            <p>Specialist mortgage solutions for every stage of your property journey.</p>
+        </div>
+    </section>
 
-    <section class="section-padding bg-white">
-        <div class="container-site space-y-16">
-            @forelse ($services as $service)
-                <article id="{{ $service->slug }}" class="grid gap-8 scroll-mt-24 lg:grid-cols-3">
-                    <div class="card-premium">
-                        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gold-500/10 text-gold-600">
-                            <x-ui.icon :name="$service->icon ?? 'default'" />
-                        </div>
-                        <h2 class="text-xl font-semibold">{{ $service->title }}</h2>
-                        <p class="mt-3 text-sm text-slate-600">{{ $service->short_description }}</p>
-                    </div>
-                    <div class="lg:col-span-2">
-                        <p class="text-slate-700 leading-relaxed">{{ $service->full_description }}</p>
-                    </div>
-                </article>
-            @empty
-                <p class="text-center text-slate-500">{{ __('No services available.') }}</p>
-            @endforelse
+    <section class="hl-section">
+        <div class="hl-container">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                @forelse ($services as $service)
+                    <x-cbr-home-loan.service-card :service="$service" />
+                @empty
+                    <p class="col-span-full text-center text-slate-500">No services published yet.</p>
+                @endforelse
+            </div>
         </div>
     </section>
 
     @if ($faqs->isNotEmpty())
-        <section class="section-padding bg-surface-50" x-data="{ open: null }">
-            <div class="container-site max-w-3xl">
-                <x-ui.section-heading title="Frequently Asked Questions" />
-                <div class="mt-10 space-y-3">
-                    @foreach ($faqs as $index => $faq)
-                        <div class="card-premium !p-0 overflow-hidden">
-                            <button type="button" class="flex w-full items-center justify-between px-6 py-4 text-left font-semibold" @click="open = open === {{ $index }} ? null : {{ $index }}">
-                                {{ $faq->question }}
-                                <svg class="h-5 w-5 text-gold-500" :class="open === {{ $index }} && 'rotate-180'" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                            </button>
-                            <div x-show="open === {{ $index }}" x-collapse x-cloak class="border-t border-surface-200 px-6 py-4 text-sm text-slate-600">{{ $faq->answer }}</div>
-                        </div>
-                    @endforeach
-                </div>
+        <section class="hl-section hl-section--muted">
+            <div class="hl-container max-w-3xl">
+                <h2 class="hl-heading text-center mb-10">Frequently Asked Questions</h2>
+                <x-cbr-home-loan.faq-accordion :faqs="$faqs" />
             </div>
         </section>
     @endif
 
-    <x-ui.cta title="Get Pre-Approved Today" :button-url="site_route('contact')" />
+    <section class="hl-section hl-section--dark text-center">
+        <div class="hl-container max-w-xl">
+            <h2 class="hl-heading">Not Sure Which Loan Fits?</h2>
+            <p class="hl-subtext mx-auto mt-4">Book a no-obligation discussion with our team.</p>
+            <a href="{{ site_url('/contact') }}" class="hl-btn hl-btn--gold mt-8">Apply Now</a>
+        </div>
+    </section>
 @endsection

@@ -22,7 +22,7 @@ class LeadRequest extends FormRequest
             'phone' => ['nullable', 'string', 'max:30'],
             'service_type' => ['required', 'string', 'max:120'],
             'message' => ['nullable', 'string', 'max:5000'],
-            'website' => ['nullable', 'string', 'max:0'],
+            'hp_check' => ['nullable', 'string', 'max:0'],
         ];
     }
 
@@ -32,7 +32,7 @@ class LeadRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'website.max' => __('Unable to process your request. Please try again.'),
+            'hp_check.max' => __('Unable to process your request. Please try again.'),
         ];
     }
 }

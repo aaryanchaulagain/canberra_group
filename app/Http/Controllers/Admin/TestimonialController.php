@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Admin\Concerns\ManagesAdminSiteContent;
+use App\Http\Controllers\Concerns\HandlesAdminUploads;
 use App\Http\Requests\Admin\TestimonialRequest;
 use App\Models\Testimonial;
 use Illuminate\Http\RedirectResponse;
@@ -11,7 +12,7 @@ use Illuminate\View\View;
 
 class TestimonialController extends Controller
 {
-    use ManagesAdminSiteContent;
+    use HandlesAdminUploads, ManagesAdminSiteContent;
 
     public function index(Request $request): View
     {
@@ -37,12 +38,21 @@ class TestimonialController extends Controller
 
     public function store(TestimonialRequest $request): RedirectResponse
     {
-        Testimonial::query()->create($request->validated());
+        $data = $request->validated();
+        unset($data['image']);
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $this->publicAssetPath(
+                $this->storePublicUpload($request->file('image'), 'uploads/testimonials')
+            );
+        }
+
+        Testimonial::query()->create($data);
 
         return $this->redirectToAdminModule('testimonials', __('Testimonial created successfully.'));
     }
 
-    public function edit(Testimonial $testimonial): View
+    public function edit(string $siteSlug, Testimonial $testimonial): View
     {
         $this->ensureBelongsToAdminSite($testimonial);
 
@@ -52,17 +62,29 @@ class TestimonialController extends Controller
         ]));
     }
 
-    public function update(TestimonialRequest $request, Testimonial $testimonial): RedirectResponse
+    public function update(TestimonialRequest $request, string $siteSlug, Testimonial $testimonial): RedirectResponse
     {
         $this->ensureBelongsToAdminSite($testimonial);
-        $testimonial->update($request->validated());
+
+        $data = $request->validated();
+        unset($data['image']);
+
+        if ($request->hasFile('image')) {
+            $this->deletePublicUpload($testimonial->image);
+            $data['image'] = $this->publicAssetPath(
+                $this->storePublicUpload($request->file('image'), 'uploads/testimonials')
+            );
+        }
+
+        $testimonial->update($data);
 
         return $this->redirectToAdminModule('testimonials', __('Testimonial updated successfully.'));
     }
 
-    public function destroy(Testimonial $testimonial): RedirectResponse
+    public function destroy(string $siteSlug, Testimonial $testimonial): RedirectResponse
     {
         $this->ensureBelongsToAdminSite($testimonial);
+        $this->deletePublicUpload($testimonial->image);
         $testimonial->delete();
 
         return $this->redirectToAdminModule('testimonials', __('Testimonial deleted successfully.'));

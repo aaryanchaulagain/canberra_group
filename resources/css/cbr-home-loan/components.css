@@ -105,21 +105,66 @@
 
     .hl-hero__mesh {
         background:
-            radial-gradient(ellipse 70% 50% at 50% -10%, rgba(201, 162, 39, 0.15), transparent),
-            linear-gradient(180deg, #0a1628 0%, #071018 100%);
+            radial-gradient(ellipse 80% 60% at 20% 0%, rgba(201, 162, 39, 0.18), transparent 55%),
+            radial-gradient(ellipse 60% 50% at 100% 100%, rgba(37, 99, 235, 0.12), transparent 50%),
+            linear-gradient(135deg, #0a1628 0%, #071018 55%, #0f172a 100%);
         @apply absolute inset-0 pointer-events-none;
     }
 
+    .hl-hero__grid {
+        @apply relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 items-center;
+    }
+
     .hl-hero__content {
-        @apply relative hl-container py-20 md:py-28;
+        @apply relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24;
     }
 
     .hl-hero__title {
-        @apply font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight max-w-3xl;
+        @apply font-serif text-4xl sm:text-5xl lg:text-[3.25rem] font-semibold leading-[1.08] max-w-2xl text-white;
     }
 
     .hl-hero__lead {
-        @apply mt-6 text-lg text-slate-300 max-w-2xl leading-relaxed;
+        @apply mt-5 text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed;
+    }
+
+    .hl-hero__panel {
+        @apply rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8 backdrop-blur-md shadow-2xl shadow-black/20;
+    }
+
+    .hl-hero__panel-title {
+        @apply text-lg font-semibold text-white mb-5;
+    }
+
+    .hl-hero__stat {
+        @apply flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3;
+    }
+
+    .hl-hero__stat-icon {
+        @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gold-500/15 text-gold-400 text-sm font-bold;
+    }
+
+    .hl-hero__stat-text {
+        @apply text-sm text-slate-300 leading-relaxed;
+    }
+
+    .hl-hero__stat-text strong {
+        @apply block text-white font-semibold mb-0.5;
+    }
+
+    .hl-card-media {
+        @apply -mt-6 -mx-6 mb-4 overflow-hidden rounded-t-2xl bg-slate-100 border-b border-slate-200 flex items-center justify-center h-48 p-3;
+    }
+
+    .hl-card-media img {
+        @apply max-w-full max-h-full w-auto h-auto object-contain;
+    }
+
+    .hl-article-media {
+        @apply mb-8 flex justify-center rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5;
+    }
+
+    .hl-article-media img {
+        @apply max-h-64 sm:max-h-72 w-auto max-w-full object-contain rounded-lg;
     }
 
     .hl-process-step {
@@ -130,11 +175,13 @@
         @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold-500 text-navy-950 text-sm font-bold;
     }
 
-    .hl-form .hl-label {
+    .hl-form .hl-label,
+    .hl-label {
         @apply block text-sm font-medium text-navy-900 mb-1.5;
     }
 
-    .hl-form .hl-input {
+    .hl-form .hl-input,
+    .hl-input {
         @apply w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none transition;
     }
 
@@ -143,7 +190,7 @@
     }
 
     .hl-calc-panel {
-        @apply hl-card space-y-5;
+        @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-5;
     }
 
     .hl-calc-result {
@@ -159,7 +206,7 @@
     }
 
     .hl-page-hero h1 {
-        @apply font-serif text-3xl md:text-4xl;
+        @apply font-serif text-3xl md:text-4xl text-white;
     }
 
     .hl-page-hero p {
@@ -167,6 +214,14 @@
     }
 
     .hl-prose {
-        @apply prose prose-slate max-w-none prose-headings:font-serif prose-a:text-gold-600;
+        @apply text-slate-600 leading-relaxed space-y-4 text-sm;
+    }
+
+    .hl-prose h2 {
+        @apply font-serif text-xl font-semibold text-navy-900 mt-6 mb-2;
+    }
+
+    .hl-prose a {
+        @apply text-gold-600 hover:underline;
     }
 }

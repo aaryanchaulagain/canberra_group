@@ -23,8 +23,17 @@ trait NotifiesSubmissionFollowUp
         }
 
         $shouldNotify = match (true) {
-            $submission instanceof Contact => $newStatus === ContactStatus::Replied,
-            $submission instanceof Lead => in_array($newStatus, [LeadStatus::Contacted, LeadStatus::Converted], true),
+            $submission instanceof Contact => in_array($newStatus, [
+                ContactStatus::Approved,
+                ContactStatus::Rejected,
+                ContactStatus::Replied,
+            ], true),
+            $submission instanceof Lead => in_array($newStatus, [
+                LeadStatus::Approved,
+                LeadStatus::Rejected,
+                LeadStatus::Contacted,
+                LeadStatus::Converted,
+            ], true),
             default => false,
         };
 
@@ -32,15 +41,31 @@ trait NotifiesSubmissionFollowUp
             return;
         }
 
-        $siteName = Site::query()
-            ->where('site_key', $submission->site_key)
-            ->value('name') ?? $submission->site_key;
+        $submissionId = $submission->getKey();
+        $siteKey = $submission->site_key;
+        $isContact = $submission instanceof Contact;
+        $statusLabel = ucfirst($newStatus->value);
 
-        Mail::to($submission->email)->send(new SubmissionFollowUpMail(
-            $submission->name,
-            (string) $siteName,
-            $type,
-            ucfirst($newStatus->value),
-        ));
+        dispatch(function () use ($submissionId, $siteKey, $isContact, $type, $statusLabel): void {
+            $submission = $isContact
+                ? Contact::query()->where('site_key', $siteKey)->whereKey($submissionId)->first()
+                : Lead::query()->where('site_key', $siteKey)->whereKey($submissionId)->first();
+
+            if (! $submission) {
+                return;
+            }
+
+            $siteName = Site::query()
+                ->where('site_key', $submission->site_key)
+                ->value('name') ?? $submission->site_key;
+
+            Mail::to($submission->email)->send(new SubmissionFollowUpMail(
+                $submission->name,
+                (string) $siteName,
+                $type,
+                $statusLabel,
+                $submission,
+            ));
+        })->afterResponse();
     }
 }

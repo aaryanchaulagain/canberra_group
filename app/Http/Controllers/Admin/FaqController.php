@@ -42,7 +42,7 @@ class FaqController extends Controller
         return $this->redirectToAdminModule('faqs', __('FAQ created successfully.'));
     }
 
-    public function edit(Faq $faq): View
+    public function edit(string $siteSlug, Faq $faq): View
     {
         $this->ensureBelongsToAdminSite($faq);
 
@@ -52,7 +52,7 @@ class FaqController extends Controller
         ]));
     }
 
-    public function update(FaqRequest $request, Faq $faq): RedirectResponse
+    public function update(FaqRequest $request, string $siteSlug, Faq $faq): RedirectResponse
     {
         $this->ensureBelongsToAdminSite($faq);
         $faq->update($request->validated());
@@ -60,7 +60,7 @@ class FaqController extends Controller
         return $this->redirectToAdminModule('faqs', __('FAQ updated successfully.'));
     }
 
-    public function destroy(Faq $faq): RedirectResponse
+    public function destroy(string $siteSlug, Faq $faq): RedirectResponse
     {
         $this->ensureBelongsToAdminSite($faq);
         $faq->delete();

@@ -29,17 +29,27 @@ trait StoresLeadSubmission
 
         app(FormSubmissionLogger::class)->logLead($request, $siteKey, $lead->id);
 
-        $adminEmail = config('notifications.admin_email');
+        $leadId = $lead->id;
+        $ownerEmails = owner_notification_emails($siteKey);
 
-        if (is_string($adminEmail) && $adminEmail !== '') {
-            Mail::to($adminEmail)->send(new LeadNotificationMail($lead));
-        }
+        dispatch(function () use ($leadId, $ownerEmails): void {
+            $lead = Lead::query()->find($leadId);
 
-        Mail::to($lead->email)->send(new AutoReplyMail(
-            $lead->name,
-            site_config('name'),
-            'lead',
-        ));
+            if (! $lead) {
+                return;
+            }
+
+            if ($ownerEmails !== []) {
+                Mail::to($ownerEmails)->send(new LeadNotificationMail($lead));
+            }
+
+            Mail::to($lead->email)->send(new AutoReplyMail(
+                $lead->name,
+                $lead->site?->name ?? $lead->site_key,
+                'lead',
+                $lead,
+            ));
+        })->afterResponse();
 
         return redirect()
             ->back()

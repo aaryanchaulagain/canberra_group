@@ -5,25 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    @php
+        $brandLogo = is_file(public_path('images/canberra-account/logo.png'))
+            ? asset('images/canberra-account/logo.png')
+            : asset('images/canberra-account/logo.svg');
+    @endphp
+
     @hasSection('meta_title')
         @php
             $pageTitle = trim($__env->yieldContent('meta_title'));
             $pageDescription = trim($__env->yieldContent('meta_description'));
             $canonical = trim($__env->yieldContent('canonical')) ?: site_url('/');
-            $ogImage = trim($__env->yieldContent('og_image')) ?: asset('images/canberra-account/og-default.jpg');
+            $ogImage = trim($__env->yieldContent('og_image')) ?: $brandLogo;
         @endphp
     @else
         @php
             $pageTitle = 'Accounting & Taxation Experts | Canberra Accountants';
             $pageDescription = 'Canberra Accountants delivers premium accounting, taxation, SMSF, and business advisory services across Canberra, Sydney, Hobart, Adelaide and Australia-wide.';
             $canonical = site_url('/');
-            $ogImage = asset('images/canberra-account/og-default.jpg');
+            $ogImage = $brandLogo;
         @endphp
     @endif
 
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/canberra-account/favicon.png') }}">
-    <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('images/canberra-account/favicon.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/canberra-account/favicon.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ $brandLogo }}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ $brandLogo }}">
+    <link rel="apple-touch-icon" href="{{ $brandLogo }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

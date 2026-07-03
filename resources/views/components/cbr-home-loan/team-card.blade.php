@@ -2,7 +2,7 @@
 
 <article class="hl-card text-center h-full">
     @if ($member->image)
-        <img src="{{ asset('storage/'.$member->image) }}" alt="{{ $member->name }}" class="w-24 h-24 rounded-full object-cover mx-auto mb-4 ring-4 ring-gold-500/20" loading="lazy">
+        <img src="{{ public_upload_url($member->image) }}" alt="{{ $member->name }}" class="w-24 h-24 rounded-full object-cover mx-auto mb-4 ring-4 ring-gold-500/20" loading="lazy">
     @else
         <div class="w-24 h-24 rounded-full bg-navy-900 text-white flex items-center justify-center mx-auto mb-4 text-xl font-semibold">
             {{ collect(explode(' ', $member->name))->map(fn ($w) => substr($w, 0, 1))->take(2)->join('') }}

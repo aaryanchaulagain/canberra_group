@@ -52,7 +52,7 @@ class CompanyController extends Controller
         return $this->redirectToAdminModule('companies', __('Company created successfully.'));
     }
 
-    public function edit(Company $company): View
+    public function edit(string $siteSlug, Company $company): View
     {
         $this->ensureBelongsToAdminSite($company);
 
@@ -62,7 +62,7 @@ class CompanyController extends Controller
         ]));
     }
 
-    public function update(CompanyRequest $request, Company $company): RedirectResponse
+    public function update(CompanyRequest $request, string $siteSlug, Company $company): RedirectResponse
     {
         $this->ensureBelongsToAdminSite($company);
 
@@ -81,7 +81,7 @@ class CompanyController extends Controller
         return $this->redirectToAdminModule('companies', __('Company updated successfully.'));
     }
 
-    public function destroy(Company $company): RedirectResponse
+    public function destroy(string $siteSlug, Company $company): RedirectResponse
     {
         $this->ensureBelongsToAdminSite($company);
         $this->deletePublicUpload($company->logo);

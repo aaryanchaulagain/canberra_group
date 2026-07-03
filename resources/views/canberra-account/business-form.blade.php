@@ -32,11 +32,42 @@
 
 .business-legacy-page .business-hero {
     position: relative;
-    padding: 120px 20px 80px;
+    padding: 72px 20px 80px;
     overflow: hidden;
 }
 
-.business-legacy-page .business-hero::before {
+.business-legacy-page .business-hero--form {
+    text-align: center;
+}
+
+.business-legacy-page .business-container--narrow {
+    max-width: 900px;
+    margin: 0 auto 40px;
+}
+
+.business-legacy-page .business-hero-title {
+    font-size: 52px;
+    line-height: 1.1;
+    font-weight: 900;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.business-legacy-page .business-hero-intro {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.business-legacy-page .business-marketing {
+    position: relative;
+    padding: 80px 20px;
+    overflow: hidden;
+}
+
+.business-legacy-page .business-marketing::before {
     content: '';
     position: absolute;
     top: -120px;
@@ -48,7 +79,7 @@
     filter: blur(100px);
 }
 
-.business-legacy-page .business-hero::after {
+.business-legacy-page .business-marketing::after {
     content: '';
     position: absolute;
     bottom: -150px;
@@ -58,6 +89,14 @@
     border-radius: 50%;
     background: #06b6d425;
     filter: blur(120px);
+}
+
+.business-legacy-page .hero-grid--swapped .hero-card {
+    order: 1;
+}
+
+.business-legacy-page .hero-grid--swapped > div:last-child {
+    order: 2;
 }
 
 .business-legacy-page .business-container {
@@ -236,12 +275,12 @@
 }
 
 .business-legacy-page .form-section {
-    padding: 0 20px 120px;
+    padding: 0;
 }
 
 .business-legacy-page .form-wrapper {
     max-width: 1280px;
-    margin: auto;
+    margin: 0 auto;
     border-radius: 35px;
     padding: 25px;
     background: rgba(255, 255, 255, 0.05);
@@ -312,8 +351,17 @@
         grid-template-columns: 1fr;
     }
 
+    .business-legacy-page .hero-grid--swapped .hero-card,
+    .business-legacy-page .hero-grid--swapped > div:last-child {
+        order: unset;
+    }
+
     .business-legacy-page .hero-title {
         font-size: 54px;
+    }
+
+    .business-legacy-page .business-hero-title {
+        font-size: 40px;
     }
 
     .business-legacy-page .stats-grid {
@@ -322,13 +370,22 @@
 }
 
 @media (max-width: 768px) {
-    .business-legacy-page .business-hero {
-        padding-top: 90px;
+    .business-legacy-page .business-hero,
+    .business-legacy-page .business-hero--form {
+        padding-top: 56px;
     }
 
     .business-legacy-page .hero-title {
         font-size: 40px;
         line-height: 1.15;
+    }
+
+    .business-legacy-page .business-hero-title {
+        font-size: 34px;
+    }
+
+    .business-legacy-page .business-hero-intro {
+        font-size: 16px;
     }
 
     .business-legacy-page .hero-text {
@@ -365,34 +422,35 @@
 
 @section('content')
 <div class="business-legacy-page">
-    <section class="business-hero">
+    <section class="business-hero business-hero--form" id="businessform">
+        <div class="business-container business-container--narrow">
+            <h1 class="business-hero-title">Business Engagement &amp; Tax Form</h1>
+            <p class="business-hero-intro">
+                Complete the secure business engagement form below. Our team will review your details and contact you regarding your business registration, tax return, BAS or accounting requirements.
+            </p>
+        </div>
+
         <div class="business-container">
-            <div class="hero-grid">
-                <div>
-                    <div class="hero-badge">
-                        <span></span>
-                        Australian Business Services
-                    </div>
-
-                    <h1 class="hero-title">
-                        Business Tax &amp;
-                        <span class="gradient">Business Setup Solutions</span>
-                    </h1>
-
-                    <p class="hero-text">
-                        Canberra Accountants provides complete business taxation, business registration, BAS lodgement, bookkeeping and business setup solutions for startups, sole traders, companies and growing Australian businesses.
-                    </p>
-
-                    <div class="hero-buttons">
-                        <a href="#businessform" class="hero-btn btn-primary">
-                            Start Business Service Form
-                        </a>
-                        <a href="{{ site_url('/') }}" class="hero-btn btn-secondary">
-                            Main Website
-                        </a>
-                    </div>
+            <div class="form-wrapper">
+                <div class="jotform-box">
+                    <iframe
+                        id="JotFormIFrame-261412299504052"
+                        title="Business Services - Canberra Accountants"
+                        onload="window.parent.scrollTo(0,0)"
+                        allowtransparency="true"
+                        allow="geolocation; microphone; camera; fullscreen; payment"
+                        src="https://form.jotform.com/261412299504052"
+                        frameborder="0"
+                        scrolling="no"
+                    ></iframe>
                 </div>
+            </div>
+        </div>
+    </section>
 
+    <section class="business-marketing">
+        <div class="business-container">
+            <div class="hero-grid hero-grid--swapped">
                 <div class="hero-card">
                     <h3 class="card-title">Business Services</h3>
                     <div class="service-list">
@@ -417,6 +475,31 @@
                                 <p>Fast and accurate BAS, IAS and GST reporting services for businesses of all sizes.</p>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="hero-badge">
+                        <span></span>
+                        Australian Business Services
+                    </div>
+
+                    <h2 class="hero-title">
+                        Business Tax &amp;
+                        <span class="gradient">Business Setup Solutions</span>
+                    </h2>
+
+                    <p class="hero-text">
+                        Canberra Accountants provides complete business taxation, business registration, BAS lodgement, bookkeeping and business setup solutions for startups, sole traders, companies and growing Australian businesses.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#businessform" class="hero-btn btn-primary">
+                            Start Business Service Form
+                        </a>
+                        <a href="{{ site_url('/') }}" class="hero-btn btn-secondary">
+                            Main Website
+                        </a>
                     </div>
                 </div>
             </div>
@@ -449,27 +532,6 @@
             <a href="#businessform" class="service-link">Company Setup</a>
             <a href="#businessform" class="service-link">Trust Setup</a>
             <a href="#businessform" class="service-link">Business Engagement Form</a>
-        </div>
-    </section>
-
-    <section class="form-section" id="businessform">
-        <div class="form-wrapper">
-            <div class="form-header">
-                <h2>Business Engagement &amp; Tax Form</h2>
-                <p>Complete the secure business engagement form below. Our team will review your details and contact you regarding your business registration, tax return, BAS or accounting requirements.</p>
-            </div>
-            <div class="jotform-box">
-                <iframe
-                    id="JotFormIFrame-261412299504052"
-                    title="Business Services - Canberra Accountants"
-                    onload="window.parent.scrollTo(0,0)"
-                    allowtransparency="true"
-                    allow="geolocation; microphone; camera; fullscreen; payment"
-                    src="https://form.jotform.com/261412299504052"
-                    frameborder="0"
-                    scrolling="no"
-                ></iframe>
-            </div>
         </div>
     </section>
 </div>

@@ -149,6 +149,8 @@ return [
 
             'name' => 'Canberra Accountants',
 
+            'card_label' => 'CanberraAccount',
+
             'domain' => env('SITE_ACCOUNT_DOMAIN'),
 
             'subdomain' => env('SITE_ACCOUNT_SUBDOMAIN', 'canberraaccount'),
@@ -183,7 +185,7 @@ return [
 
                 'keywords' => 'accounting, bookkeeping, tax, smsf, canberra accountants',
 
-                'og_image' => 'images/canberra-account/og-default.jpg',
+                'og_image' => 'images/canberra-account/logo.png',
 
             ],
 
@@ -265,31 +267,31 @@ return [
 
             'logo' => 'images/cbr-advisory/logo.svg',
 
-            'theme_color' => '#7c3aed',
+            'theme_color' => '#c9a227',
 
             'active' => env('SITE_ADVISORY_ACTIVE', true),
 
             'key_services' => [
 
-                'Financial Planning',
+                'Business Advisory',
 
-                'Wealth Creation',
+                'Tax Advisory',
 
-                'Retirement Strategy',
+                'Virtual CFO Services',
 
-                'Risk & Insurance',
+                'Cash Flow Planning',
 
             ],
 
             'seo' => [
 
-                'title' => 'CBR Advisory',
+                'title' => 'Business Advisory Canberra | CBR Advisory',
 
                 'title_suffix' => ' | CBR Advisory',
 
-                'description' => 'Strategic financial planning, wealth creation, and risk advice for your future.',
+                'description' => 'Practical business advisory, tax advisory, cash flow planning, business structuring and virtual CFO support for Australian business owners.',
 
-                'keywords' => 'financial advisory, wealth, planning, retirement, canberra',
+                'keywords' => 'business advisory canberra, tax advisory, cash flow planning, virtual cfo, business structuring, growth strategy',
 
                 'og_image' => 'images/cbr-advisory/og.jpg',
 

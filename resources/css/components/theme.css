@@ -89,6 +89,14 @@
         @apply h-9 w-auto max-w-[8.5rem];
     }
 
+    .company-card__logo--hero {
+        @apply h-11 w-auto max-w-[3.25rem] object-contain object-left;
+    }
+
+    .company-card--hero .company-card__logo-wrap {
+        @apply px-2 py-1.5;
+    }
+
     .company-card__badge {
         @apply flex h-12 w-12 items-center justify-center rounded-xl text-xs font-bold tracking-wide text-white shadow-lg;
         background: linear-gradient(135deg, var(--company-theme), color-mix(in srgb, var(--company-theme) 70%, #000));

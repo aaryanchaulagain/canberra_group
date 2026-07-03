@@ -77,10 +77,42 @@ class AdminTest extends TestCase
         ]);
 
         $this->actingAs($this->admin)
-            ->put("/admin/canberra-group/contacts/{$contact->id}", ['status' => 'replied'])
+            ->from("/admin/canberra-group/contacts")
+            ->put("/admin/canberra-group/contacts/{$contact->id}", ['status' => 'approved'])
             ->assertRedirect();
 
-        Mail::assertQueued(SubmissionFollowUpMail::class);
+        Mail::assertQueued(SubmissionFollowUpMail::class, function (SubmissionFollowUpMail $mail) {
+            return $mail->statusLabel === 'Approved'
+                && $mail->siteName === 'Canberra Financial Group'
+                && $mail->envelope()->subject === '[Canberra Financial Group] Your enquiry has been approved';
+        });
+
+        $this->assertDatabaseHas('contacts', [
+            'id' => $contact->id,
+            'status' => 'approved',
+        ]);
+    }
+
+    public function test_admin_can_reject_contact_and_notify_user(): void
+    {
+        Mail::fake();
+
+        $contact = Contact::query()->create([
+            'site_key' => 'canberra-account',
+            'name' => 'Account User',
+            'email' => 'account@example.com',
+            'message' => 'Need help',
+            'status' => \App\Enums\ContactStatus::New,
+        ]);
+
+        $this->actingAs($this->admin)
+            ->from('/admin/canberra-account/contacts')
+            ->put("/admin/canberra-account/contacts/{$contact->id}", ['status' => 'rejected'])
+            ->assertRedirect();
+
+        Mail::assertQueued(SubmissionFollowUpMail::class, function (SubmissionFollowUpMail $mail) {
+            return $mail->statusLabel === 'Rejected';
+        });
     }
 
     public function test_non_admin_user_is_rejected_from_admin_routes(): void
@@ -97,5 +129,54 @@ class AdminTest extends TestCase
         $this->actingAs($this->admin)
             ->get('/admin/canberra-group/pages')
             ->assertNotFound();
+    }
+
+    public function test_admin_can_edit_site_scoped_team_member(): void
+    {
+        $teamMember = \App\Models\TeamMember::query()
+            ->where('site_key', 'canberra-account')
+            ->firstOrFail();
+
+        $this->actingAs($this->admin)
+            ->get("/admin/canberra-account/team/{$teamMember->id}/edit")
+            ->assertOk();
+    }
+
+    public function test_admin_can_update_article_without_slug_conflict(): void
+    {
+        $article = \App\Models\Article::query()
+            ->where('site_key', 'cbr-home-loan')
+            ->firstOrFail();
+
+        $this->actingAs($this->admin)
+            ->put("/admin/cbr-homeloan/insights/{$article->id}", [
+                'site_key' => 'cbr-home-loan',
+                'title' => $article->title,
+                'status' => $article->status->value,
+                'excerpt' => $article->excerpt,
+                'content' => $article->content,
+                'published_at' => optional($article->published_at)->format('Y-m-d\TH:i'),
+            ])
+            ->assertRedirect()
+            ->assertSessionHasNoErrors();
+    }
+
+    public function test_cbr_home_loan_blog_renders_uploaded_article_image_url(): void
+    {
+        $article = \App\Models\Article::query()->create([
+            'site_key' => 'cbr-home-loan',
+            'title' => 'Image path test article',
+            'slug' => 'image-path-test-article',
+            'excerpt' => 'Testing uploaded image paths.',
+            'content' => '<p>Image test content.</p>',
+            'image' => 'storage/uploads/articles/test-image.jpg',
+            'status' => \App\Enums\ContentStatus::Published,
+            'published_at' => now(),
+        ]);
+
+        $this->get('/homeloan/blogs/'.$article->slug)
+            ->assertOk()
+            ->assertSee(public_upload_url($article->image), false)
+            ->assertDontSee('storage/storage/', false);
     }
 }

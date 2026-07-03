@@ -13,6 +13,8 @@ class AboutController extends Controller
 
     public function __invoke(): View
     {
-        return $this->siteView('about');
+        return $this->siteView('about', [
+            'teamMembers' => $this->publishedTeamMembers(),
+        ]);
     }
 }

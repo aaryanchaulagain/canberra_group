@@ -112,3 +112,60 @@ if (! function_exists('subsites')) {
         return app(SiteManager::class)->subsites();
     }
 }
+
+if (! function_exists('owner_notification_emails')) {
+    /**
+     * @return array<int, string>
+     */
+    function owner_notification_emails(SiteKey|string|null $site = null): array
+    {
+        $emails = collect();
+
+        $adminEmail = config('notifications.admin_email');
+        if (is_string($adminEmail) && filter_var($adminEmail, FILTER_VALIDATE_EMAIL)) {
+            $emails->push($adminEmail);
+        }
+
+        if ($site !== null) {
+            $siteEmail = site_setting('contact_email', null, $site);
+            if (is_string($siteEmail) && filter_var($siteEmail, FILTER_VALIDATE_EMAIL)) {
+                $emails->push($siteEmail);
+            }
+        }
+
+        return $emails->unique()->values()->all();
+    }
+}
+
+if (! function_exists('insight_category_label')) {
+    function insight_category_label(?string $category): ?string
+    {
+        if ($category === null || $category === '') {
+            return null;
+        }
+
+        return match ($category) {
+            'tax-insights' => 'Tax tips',
+            'business-advice' => 'Business advice',
+            'smsf' => 'SMSF',
+            default => ucwords(str_replace('-', ' ', $category)),
+        };
+    }
+}
+
+if (! function_exists('public_upload_url')) {
+    function public_upload_url(?string $path): ?string
+    {
+        if ($path === null || $path === '') {
+            return null;
+        }
+
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
+        }
+
+        $normalized = str_starts_with($path, 'storage/') ? $path : 'storage/'.$path;
+
+        return asset($normalized);
+    }
+}

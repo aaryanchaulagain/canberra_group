@@ -33,6 +33,10 @@
                     @else
                         <li><a href="{{ site_route('about') }}" class="site-footer__link">{{ __('About') }}</a></li>
                         <li><a href="{{ site_route('services') }}" class="site-footer__link">{{ __('Services') }}</a></li>
+                        @if ($site === SiteKey::CbrAdvisory)
+                            <li><a href="{{ site_route('team') }}" class="site-footer__link">{{ __('Team') }}</a></li>
+                            <li><a href="{{ site_route('resources') }}" class="site-footer__link">{{ __('Resources') }}</a></li>
+                        @endif
                         <li><a href="{{ site_route('contact') }}" class="site-footer__link">{{ __('Contact') }}</a></li>
                         <li><a href="{{ site_url('main-site') }}" class="site-footer__link">{{ __('Canberra Financial Group') }}</a></li>
                     @endif
@@ -45,7 +49,7 @@
                     <ul class="space-y-2">
                         @foreach ($footerServices as $service)
                             <li>
-                                <a href="{{ site_route('services') }}#{{ $service->slug }}" class="site-footer__link">{{ $service->title }}</a>
+                                <a href="{{ $site === SiteKey::CbrAdvisory ? site_route('services.show', ['service' => $service->slug]) : site_route('services').'#'.$service->slug }}" class="site-footer__link">{{ $service->title }}</a>
                             </li>
                         @endforeach
                     </ul>
@@ -75,11 +79,22 @@
                     @endif
                 </ul>
             </div>
+
+            @if ($site === SiteKey::CbrAdvisory)
+                <div class="md:col-span-2 lg:col-span-4 rounded-2xl border border-white/10 bg-white/5 p-5 text-xs leading-relaxed text-white/60">
+                    <p>The information on this website is general in nature and does not consider your personal or business circumstances. Please speak with a qualified adviser before making financial, tax or business decisions.</p>
+                    <div class="mt-3 flex flex-wrap gap-4">
+                        <a href="{{ site_url('/privacy-policy') }}" class="site-footer__link">{{ __('Privacy Policy') }}</a>
+                        <a href="{{ site_url('/terms') }}" class="site-footer__link">{{ __('Terms of Use') }}</a>
+                        <a href="{{ site_url('/disclaimer') }}" class="site-footer__link">{{ __('Disclaimer') }}</a>
+                    </div>
+                </div>
+            @endif
         </div>
 
         <div class="site-footer__bottom mt-12 flex flex-col items-center justify-between gap-4 md:flex-row">
             <p>&copy; {{ date('Y') }} {{ site_config('name') }}. {{ __('All rights reserved.') }}</p>
-            <p class="text-xs">{{ __('Australian Financial Services') }}</p>
+            <p class="text-xs">{{ $site === SiteKey::CbrAdvisory ? __('Business advisory, tax advisory and strategic support') : __('Australian Financial Services') }}</p>
         </div>
     </div>
 </footer>

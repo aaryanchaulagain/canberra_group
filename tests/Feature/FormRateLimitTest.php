@@ -22,7 +22,7 @@ class FormRateLimitTest extends TestCase
             'name' => 'Rate Test',
             'email' => 'rate@example.com',
             'message' => 'Testing rate limit',
-            'website' => '',
+            'hp_check' => '',
         ];
 
         for ($i = 0; $i < 5; $i++) {

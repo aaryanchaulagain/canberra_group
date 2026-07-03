@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\ContactStatus;
 use App\Http\Controllers\Admin\Concerns\ManagesAdminSiteContent;
 use App\Http\Requests\Admin\ContactUpdateRequest;
 use App\Models\Contact;
@@ -29,7 +30,7 @@ class ContactController extends Controller
 
     public function show(string $siteSlug, Contact $contact): View
     {
-        $this->ensureBelongsToAdminSite($contact);
+        $contact = $this->findSiteContact($contact);
 
         return view('admin.contacts.show', $this->adminViewData([
             'contact' => $contact,
@@ -39,24 +40,44 @@ class ContactController extends Controller
 
     public function update(ContactUpdateRequest $request, string $siteSlug, Contact $contact): RedirectResponse
     {
-        $this->ensureBelongsToAdminSite($contact);
+        $contact = $this->findSiteContact($contact);
 
         $previousStatus = $contact->status;
 
-        $contact->update($request->validated());
+        $contact->update([
+            'status' => $request->validated('status'),
+        ]);
+
+        $contact->refresh();
 
         $this->notifySubmissionFollowUp($contact, $previousStatus, $contact->status, 'contact');
 
-        return redirect()
-            ->to(admin_route('contacts', 'show', ['contact' => $contact->getKey()], $this->adminSiteSlug()))
-            ->with('success', __('Contact updated successfully.'));
+        $message = match ($contact->status) {
+            ContactStatus::Approved => __('Only this :site enquiry was approved. The user has been notified by email.', [
+                'site' => admin_site_name($siteSlug),
+            ]),
+            ContactStatus::Rejected => __('Only this :site enquiry was rejected. The user has been notified by email.', [
+                'site' => admin_site_name($siteSlug),
+            ]),
+            default => __('Contact updated successfully.'),
+        };
+
+        return back()->with('success', $message);
     }
 
     public function destroy(string $siteSlug, Contact $contact): RedirectResponse
     {
-        $this->ensureBelongsToAdminSite($contact);
+        $contact = $this->findSiteContact($contact);
         $contact->delete();
 
         return $this->redirectToAdminModule('contacts', __('Contact deleted successfully.'));
+    }
+
+    protected function findSiteContact(Contact $contact): Contact
+    {
+        return Contact::query()
+            ->where('site_key', $this->adminSiteKey())
+            ->whereKey($contact->getKey())
+            ->firstOrFail();
     }
 }

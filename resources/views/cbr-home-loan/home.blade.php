@@ -9,12 +9,34 @@
     <section class="hl-hero">
         <div class="hl-hero__mesh" aria-hidden="true"></div>
         <div class="hl-hero__content">
-            <p class="hl-eyebrow text-gold-400">Canberra Home Loan Specialists</p>
-            <h1 class="hl-hero__title">Clear Home Loan Advice You Can Trust</h1>
-            <p class="hl-hero__lead">We compare lenders and structure finance for first home buyers, investors and refinancers — with transparent guidance at every step.</p>
-            <div class="mt-8 flex flex-wrap gap-4">
-                <a href="{{ site_url('/contact') }}" class="hl-btn hl-btn--gold">Apply Now</a>
-                <a href="{{ site_url('/calculators') }}" class="hl-btn hl-btn--outline">Try Our Calculators</a>
+            <div class="hl-hero__grid">
+                <div>
+                    <p class="hl-eyebrow text-gold-400">Canberra Home Loan Specialists</p>
+                    <h1 class="hl-hero__title">Clear Home Loan Advice You Can Trust</h1>
+                    <p class="hl-hero__lead">We compare lenders and structure finance for first home buyers, investors and refinancers — with transparent guidance at every step.</p>
+                    <div class="mt-8 flex flex-wrap gap-3 sm:gap-4">
+                        <a href="{{ site_url('/contact') }}" class="hl-btn hl-btn--gold">Apply Now</a>
+                        <a href="{{ site_url('/calculators') }}" class="hl-btn hl-btn--outline">Try Our Calculators</a>
+                    </div>
+                </div>
+
+                <div class="hl-hero__panel">
+                    <h2 class="hl-hero__panel-title">Why borrowers choose us</h2>
+                    <div class="space-y-3">
+                        <div class="hl-hero__stat">
+                            <div class="hl-hero__stat-icon">✓</div>
+                            <p class="hl-hero__stat-text"><strong>Lender choice</strong> Access to a wide panel of banks and lenders to find a suitable fit.</p>
+                        </div>
+                        <div class="hl-hero__stat">
+                            <div class="hl-hero__stat-icon">$</div>
+                            <p class="hl-hero__stat-text"><strong>Clear advice</strong> Straightforward explanations without confusing finance jargon.</p>
+                        </div>
+                        <div class="hl-hero__stat">
+                            <div class="hl-hero__stat-icon">⚡</div>
+                            <p class="hl-hero__stat-text"><strong>End-to-end support</strong> From pre-approval through to settlement and beyond.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>

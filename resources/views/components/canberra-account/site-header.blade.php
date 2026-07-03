@@ -1,16 +1,14 @@
 @php
-    $logo = asset('images/canberra-account/logo.png');
-    $logoFallback = asset('images/canberra-account/logo.svg');
-    $logoSrc = is_file(public_path('images/canberra-account/logo.png')) ? $logo : $logoFallback;
+    $logoUrl = is_file(public_path('images/canberra-account/logo.png'))
+        ? asset('images/canberra-account/logo.png')
+        : asset('images/canberra-account/logo.svg');
 @endphp
 
 <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-stretch justify-between h-20">
-            <a href="{{ site_url('/') }}" class="flex h-full w-32 sm:w-36 lg:w-40 shrink-0 items-center py-1.5 pr-3 sm:pr-4" aria-label="Canberra Accountants — Home">
-                <img src="{{ $logoSrc }}" alt="Canberra Accountants — Tax, CFO Advisory, SMSF" class="h-full w-full max-h-[4.75rem] object-contain object-left" width="160" height="76" fetchpriority="high">
-            </a>
-            <div class="hidden lg:flex items-center flex-1 justify-end gap-6 xl:gap-8 min-w-0 ml-2">
+        <div class="flex items-center justify-between min-h-[4.5rem] sm:min-h-20 py-2">
+            <x-canberra-account.site-logo variant="header" :link="true" />
+            <div class="hidden lg:flex items-center flex-1 justify-end gap-6 xl:gap-8 min-w-0 ml-4">
                 <nav class="flex items-center gap-6 xl:gap-8 text-sm font-medium text-navy-800">
                     <a href="{{ site_url('/about') }}" class="hover:text-gold-600 transition whitespace-nowrap">About Us</a>
                     <div class="relative" @mouseenter="servicesOpen = true" @mouseleave="servicesOpen = false">
@@ -47,6 +45,9 @@
         </div>
     </div>
     <div x-show="mobileOpen" x-transition x-cloak class="lg:hidden border-t bg-white px-4 py-4 space-y-3">
+        <div class="pb-3 border-b border-slate-100">
+            <x-canberra-account.site-logo variant="compact" :link="true" />
+        </div>
         <a href="{{ site_url('/about') }}" class="block py-2">About Us</a>
         <a href="{{ site_url('/services') }}" class="block py-2">Services</a>
         <a href="{{ site_url('/team') }}" class="block py-2">Team</a>

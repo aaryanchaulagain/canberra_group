@@ -32,4 +32,83 @@
     }
 }
 
+@layer components {
+    .ca-logo-link {
+        @apply inline-flex shrink-0 items-center;
+    }
+
+    .ca-contact-form-card {
+        @apply rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8 lg:p-10 shadow-[0_4px_24px_-4px_rgba(10,22,40,0.08)] ring-1 ring-slate-900/5;
+    }
+
+    .ca-contact-form-card__accent {
+        @apply mb-8 h-1 w-16 rounded-full bg-gradient-to-r from-gold-500 to-gold-300;
+    }
+
+    .ca-contact-form-card__intro {
+        @apply text-sm leading-relaxed text-slate-600;
+    }
+
+    .ca-office-card {
+        @apply rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-200 hover:border-gold-500/30 hover:shadow-md;
+    }
+
+    .ca-office-card__icon {
+        @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold-500/10 text-gold-600;
+    }
+
+    .ca-contact-quick {
+        @apply flex flex-wrap gap-4 rounded-xl border border-slate-200/80 bg-slate-50 px-5 py-4 text-sm;
+    }
+
+    .ca-contact-quick a {
+        @apply font-medium text-navy-900 transition hover:text-gold-600;
+    }
+
+    .ca-insight-pill {
+        @apply inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-gold-500/40 hover:text-navy-900;
+    }
+
+    .ca-insight-pill.is-active {
+        @apply border-gold-500 bg-gold-500/10 text-navy-900;
+    }
+
+    .ca-insight-search {
+        @apply rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm;
+    }
+
+    .ca-logo-link--header {
+        @apply py-0.5;
+    }
+
+    .ca-logo-link--footer {
+        @apply inline-block rounded-xl bg-white px-3 py-2.5 shadow-sm;
+    }
+
+    .ca-logo--header {
+        @apply h-14 sm:h-16 w-auto max-w-[6.5rem] sm:max-w-[7.25rem] object-contain object-left;
+    }
+
+    .ca-logo--footer {
+        @apply h-[4.5rem] sm:h-24 w-auto max-w-[10.5rem] sm:max-w-[11rem] object-contain;
+    }
+
+    .ca-logo--compact {
+        @apply h-11 w-auto max-w-[5.5rem] object-contain object-left;
+    }
+
+    .ca-logo-link--compact {
+        @apply py-0;
+    }
+
+    .ca-logo-link--hero {
+        @apply inline-block rounded-xl bg-white px-4 py-3 shadow-md;
+    }
+
+    .ca-logo--hero {
+        @apply h-28 sm:h-32 w-auto max-w-[12rem] sm:max-w-[14rem] object-contain;
+    }
+}
+
 @import '../components/forms.css';
+@import '../components/buttons.css';

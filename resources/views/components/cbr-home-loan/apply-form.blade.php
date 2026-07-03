@@ -6,7 +6,10 @@
 
 <form id="{{ $id }}" method="POST" action="{{ site_route('apply.store') }}" class="hl-form space-y-5">
     @csrf
-    <input type="text" name="website" value="" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+        <label for="{{ $id }}-hp_check">Leave blank</label>
+        <input type="text" id="{{ $id }}-hp_check" name="hp_check" value="" tabindex="-1" autocomplete="off">
+    </div>
 
     <div class="grid sm:grid-cols-2 gap-5">
         <div>

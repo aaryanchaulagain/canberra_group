@@ -42,7 +42,7 @@ class HomeLoanApplyRequest extends FormRequest
                 'Other',
             ])],
             'message' => ['nullable', 'string', 'max:5000'],
-            'website' => ['nullable', 'string', 'max:0'],
+            'hp_check' => ['nullable', 'string', 'max:0'],
         ];
     }
 
@@ -52,7 +52,7 @@ class HomeLoanApplyRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'website.max' => __('Unable to process your request. Please try again.'),
+            'hp_check.max' => __('Unable to process your request. Please try again.'),
         ];
     }
 }

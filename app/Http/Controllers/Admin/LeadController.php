@@ -42,7 +42,13 @@ class LeadController extends Controller
 
         $this->notifySubmissionFollowUp($lead, $previousStatus, $lead->status, 'lead');
 
-        return redirect()->route('admin.leads.show', $lead->getKey())->with('success', __('Lead updated successfully.'));
+        $message = match ($lead->status) {
+            LeadStatus::Approved => __('Lead approved. The user has been notified by email.'),
+            LeadStatus::Rejected => __('Lead rejected. The user has been notified by email.'),
+            default => __('Lead updated successfully.'),
+        };
+
+        return back()->with('success', $message);
     }
 
     public function destroy(Lead $lead): RedirectResponse

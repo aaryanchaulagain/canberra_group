@@ -52,7 +52,7 @@ class TeamMemberController extends Controller
         return $this->redirectToAdminModule('team', __('Team member created successfully.'));
     }
 
-    public function edit(TeamMember $teamMember): View
+    public function edit(string $siteSlug, TeamMember $teamMember): View
     {
         $this->ensureBelongsToAdminSite($teamMember);
 
@@ -62,7 +62,7 @@ class TeamMemberController extends Controller
         ]));
     }
 
-    public function update(TeamMemberRequest $request, TeamMember $teamMember): RedirectResponse
+    public function update(TeamMemberRequest $request, string $siteSlug, TeamMember $teamMember): RedirectResponse
     {
         $this->ensureBelongsToAdminSite($teamMember);
 
@@ -81,7 +81,7 @@ class TeamMemberController extends Controller
         return $this->redirectToAdminModule('team', __('Team member updated successfully.'));
     }
 
-    public function destroy(TeamMember $teamMember): RedirectResponse
+    public function destroy(string $siteSlug, TeamMember $teamMember): RedirectResponse
     {
         $this->ensureBelongsToAdminSite($teamMember);
         $this->deletePublicUpload($teamMember->image);

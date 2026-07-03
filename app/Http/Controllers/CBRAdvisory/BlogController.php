@@ -7,15 +7,20 @@ use App\Http\Controllers\Concerns\LoadsSiteContent;
 use App\Http\Controllers\Concerns\RendersSiteViews;
 use App\Models\Article;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
 
 class BlogController extends Controller
 {
     use LoadsSiteContent, RendersSiteViews;
 
-    public function index(): View
+    public function index(Request $request): View
     {
         return $this->siteView('blogs', [
-            'articles' => $this->publishedArticles(),
+            'articles' => $this->publishedArticlesFiltered(
+                search: $request->string('q')->toString() ?: null,
+                category: $request->string('category')->toString() ?: null,
+            ),
+            'categories' => $this->publishedArticleCategories(),
         ]);
     }
 

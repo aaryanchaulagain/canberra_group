@@ -7,10 +7,19 @@
         @endfor
     </div>
     <blockquote class="text-sm text-slate-600 leading-relaxed">&ldquo;{{ $testimonial->review }}&rdquo;</blockquote>
-    <footer class="mt-5 pt-4 border-t border-slate-100">
-        <p class="font-semibold text-navy-900 text-sm">{{ $testimonial->name }}</p>
-        @if ($testimonial->position)
-            <p class="text-xs text-slate-500 mt-0.5">{{ $testimonial->position }}</p>
+    <footer class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-3">
+        @if ($testimonial->image)
+            <img src="{{ public_upload_url($testimonial->image) }}" alt="{{ $testimonial->name }}" class="h-12 w-12 rounded-full object-cover ring-2 ring-gold-500/20" loading="lazy">
+        @else
+            <div class="h-12 w-12 rounded-full bg-gold-500/10 text-gold-700 flex items-center justify-center text-sm font-semibold">
+                {{ mb_substr($testimonial->name, 0, 1) }}
+            </div>
         @endif
+        <div>
+            <p class="font-semibold text-navy-900 text-sm">{{ $testimonial->name }}</p>
+            @if ($testimonial->position || $testimonial->company)
+                <p class="text-xs text-slate-500 mt-0.5">{{ collect([$testimonial->position, $testimonial->company])->filter()->join(', ') }}</p>
+            @endif
+        </div>
     </footer>
 </article>

@@ -22,9 +22,11 @@ class ContactRequest extends FormRequest
             'phone' => ['nullable', 'string', 'max:30'],
             'company' => ['nullable', 'string', 'max:200'],
             'service_interested' => ['nullable', 'string', 'max:200'],
+            'business_stage' => ['nullable', 'string', 'max:80'],
+            'preferred_contact_method' => ['nullable', 'string', 'max:80'],
             'subject' => ['nullable', 'string', 'max:200'],
             'message' => ['required', 'string', 'max:5000'],
-            'website' => ['nullable', 'string', 'max:0'],
+            'hp_check' => ['nullable', 'string', 'max:0'],
         ];
     }
 
@@ -34,7 +36,8 @@ class ContactRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'website.max' => __('Unable to process your request. Please try again.'),
+            'hp_check.max' => __('Unable to process your request. Please try again.'),
+            'message.required' => __('Please enter a short message so we know how to help.'),
         ];
     }
 }

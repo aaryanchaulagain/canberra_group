@@ -1,38 +1,41 @@
-@extends('layouts.master')
+@extends('layouts.cbr-home-loan')
 
-@section('title', 'Contact Us')
-@section('meta_description', 'Contact CBR Home Loan for a free mortgage consultation.')
+@section('meta_title', 'Apply Now | CBR Home Loan')
+@section('meta_description', 'Apply for a home loan assessment with CBR Home Loan. Speak with an experienced mortgage broker.')
+@section('canonical', site_url('/contact'))
 
 @section('content')
-    <x-ui.page-hero title="Contact Us" :breadcrumbs="[__('Home') => site_route('home'), __('Contact') => null]" />
-
-    <section class="section-padding bg-white">
-        <div class="container-site">
-            <x-ui.flash-messages />
-            <div class="grid gap-12 lg:grid-cols-5">
-                <div class="lg:col-span-2">
-                    <dl class="space-y-6">
-                        @if ($settings->get('office_address'))
-                            <div><dt class="text-xs font-semibold uppercase tracking-wider text-gold-600">{{ __('Address') }}</dt><dd class="mt-1 text-sm">{{ $settings->get('office_address') }}</dd></div>
-                        @endif
-                        @if ($settings->get('contact_phone'))
-                            <div><dt class="text-xs font-semibold uppercase tracking-wider text-gold-600">{{ __('Phone') }}</dt><dd class="mt-1"><a href="tel:{{ preg_replace('/\s+/', '', $settings->get('contact_phone')) }}" class="link-gold">{{ $settings->get('contact_phone') }}</a></dd></div>
-                        @endif
-                        @if ($settings->get('contact_email'))
-                            <div><dt class="text-xs font-semibold uppercase tracking-wider text-gold-600">{{ __('Email') }}</dt><dd class="mt-1"><a href="mailto:{{ $settings->get('contact_email') }}" class="link-gold">{{ $settings->get('contact_email') }}</a></dd></div>
-                        @endif
-                    </dl>
-                </div>
-                <div class="lg:col-span-3"><div class="card-premium"><x-ui.contact-form /></div></div>
-            </div>
+    <section class="hl-page-hero">
+        <div class="hl-container">
+            <h1>Apply Now</h1>
+            <p>Complete the form below and a broker will contact you to discuss your lending needs.</p>
         </div>
     </section>
 
-    <section class="section-padding bg-surface-50">
-        <div class="container-site max-w-3xl">
-            <div class="card-premium">
-                <x-ui.lead-form service-type="Home Loan Enquiry" :heading="__('Home Loan Enquiry')" />
+    <section class="hl-section">
+        <div class="hl-container grid lg:grid-cols-3 gap-10">
+            <div class="lg:col-span-2">
+                <div class="hl-card">
+                    <x-cbr-home-loan.apply-form />
+                </div>
             </div>
+            <aside class="space-y-6">
+                <div class="hl-card">
+                    <h2 class="font-serif text-xl font-semibold text-navy-900">Contact Details</h2>
+                    <dl class="mt-4 space-y-3 text-sm">
+                        @if ($settings->get('contact_phone'))
+                            <div><dt class="text-slate-500">Phone</dt><dd><a href="tel:{{ preg_replace('/\s+/', '', $settings->get('contact_phone')) }}" class="text-gold-600">{{ $settings->get('contact_phone') }}</a></dd></div>
+                        @endif
+                        @if ($settings->get('contact_email'))
+                            <div><dt class="text-slate-500">Email</dt><dd><a href="mailto:{{ $settings->get('contact_email') }}" class="text-gold-600">{{ $settings->get('contact_email') }}</a></dd></div>
+                        @endif
+                        @if ($settings->get('office_address'))
+                            <div><dt class="text-slate-500">Office</dt><dd class="text-slate-700">{{ $settings->get('office_address') }}</dd></div>
+                        @endif
+                    </dl>
+                </div>
+                <x-cbr-home-loan.disclaimer :compact="true" />
+            </aside>
         </div>
     </section>
 @endsection

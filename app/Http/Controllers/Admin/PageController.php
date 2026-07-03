@@ -42,7 +42,7 @@ class PageController extends Controller
         return $this->redirectToAdminModule('pages', __('Page created successfully.'));
     }
 
-    public function edit(Page $page): View
+    public function edit(string $siteSlug, Page $page): View
     {
         $this->ensureBelongsToAdminSite($page);
 
@@ -52,7 +52,7 @@ class PageController extends Controller
         ]));
     }
 
-    public function update(PageRequest $request, Page $page): RedirectResponse
+    public function update(PageRequest $request, string $siteSlug, Page $page): RedirectResponse
     {
         $this->ensureBelongsToAdminSite($page);
         $page->update($request->validated());
@@ -60,7 +60,7 @@ class PageController extends Controller
         return $this->redirectToAdminModule('pages', __('Page updated successfully.'));
     }
 
-    public function destroy(Page $page): RedirectResponse
+    public function destroy(string $siteSlug, Page $page): RedirectResponse
     {
         $this->ensureBelongsToAdminSite($page);
         $page->delete();

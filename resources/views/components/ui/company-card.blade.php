@@ -7,6 +7,7 @@
     use App\Enums\SiteKey;
     $key = $siteKey instanceof SiteKey ? $siteKey : SiteKey::from($siteKey);
     $name = site_config('name', $key);
+    $cardLabel = site_config('card_label', $key) ?? $name;
     $description = site_config('seo.description', $key);
     $themeColor = site_config('theme_color', $key);
     $services = site_config('key_services', $key) ?? [];
@@ -33,23 +34,25 @@
 
     <div class="relative flex h-full flex-col {{ $isHero ? 'p-7 lg:p-8' : 'p-6 md:p-8' }}">
         <div class="mb-6 flex items-start justify-between gap-4">
-            <div class="flex min-w-0 items-center gap-4">
+            <div class="flex min-w-0 flex-1 items-center gap-3">
                 @if ($hasLogo)
                     <div class="company-card__logo-wrap shrink-0">
                         <img
                             src="{{ site_logo_url($key) }}"
                             alt="{{ $name }}"
-                            class="company-card__logo"
+                            class="company-card__logo {{ $isHero ? 'company-card__logo--hero' : '' }}"
                             width="140"
                             height="40"
                             loading="lazy"
                             decoding="async"
                         >
                     </div>
+                    <h3 class="company-card__title min-w-0 leading-tight">{{ $cardLabel }}</h3>
                 @else
                     <div class="company-card__badge">
                         <span>{{ $initials }}</span>
                     </div>
+                    <h3 class="company-card__title min-w-0">{{ $cardLabel }}</h3>
                 @endif
             </div>
 
@@ -59,12 +62,6 @@
                 </svg>
             </span>
         </div>
-
-        @if ($hasLogo)
-            <h3 class="company-card__title sr-only">{{ $name }}</h3>
-        @else
-            <h3 class="company-card__title">{{ $name }}</h3>
-        @endif
 
         <p class="company-card__description">{{ $description }}</p>
 

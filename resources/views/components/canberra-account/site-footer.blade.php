@@ -1,17 +1,8 @@
-@php
-    $logo = asset('images/canberra-account/logo.png');
-    $logoFallback = asset('images/canberra-account/logo.svg');
-    $logoSrc = is_file(public_path('images/canberra-account/logo.png')) ? $logo : $logoFallback;
-@endphp
-
 <footer class="bg-navy-950 text-slate-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
             <div>
-                <a href="{{ site_url('/') }}" class="inline-flex items-center gap-3 mb-4 group">
-                    <img src="{{ $logoSrc }}" alt="" class="h-10 w-auto max-w-[8.5rem] object-contain shrink-0" width="112" height="36" loading="lazy">
-                    <span class="font-serif text-xl text-white group-hover:text-gold-400 transition">Canberra Accountants</span>
-                </a>
+                <x-canberra-account.site-logo variant="footer" :link="true" class="mb-5" />
                 <p class="text-sm leading-relaxed">Premium accounting, taxation and advisory services across Australia.</p>
                 <p class="mt-4 text-xs text-slate-400">ABN: 76 676 815 080</p>
                 <p class="text-xs text-slate-400">Tax Agent: 26258136</p>

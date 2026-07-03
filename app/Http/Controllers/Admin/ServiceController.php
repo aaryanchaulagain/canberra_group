@@ -42,7 +42,7 @@ class ServiceController extends Controller
         return $this->redirectToAdminModule('services', __('Service created successfully.'));
     }
 
-    public function edit(Service $service): View
+    public function edit(string $siteSlug, Service $service): View
     {
         $this->ensureBelongsToAdminSite($service);
 
@@ -52,7 +52,7 @@ class ServiceController extends Controller
         ]));
     }
 
-    public function update(ServiceRequest $request, Service $service): RedirectResponse
+    public function update(ServiceRequest $request, string $siteSlug, Service $service): RedirectResponse
     {
         $this->ensureBelongsToAdminSite($service);
         $service->update($request->validated());
@@ -60,7 +60,7 @@ class ServiceController extends Controller
         return $this->redirectToAdminModule('services', __('Service updated successfully.'));
     }
 
-    public function destroy(Service $service): RedirectResponse
+    public function destroy(string $siteSlug, Service $service): RedirectResponse
     {
         $this->ensureBelongsToAdminSite($service);
         $service->delete();

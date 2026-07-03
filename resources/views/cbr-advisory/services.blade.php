@@ -1,33 +1,32 @@
 @extends('layouts.master')
 
-@section('title', 'Our Services')
-@section('meta_description', 'Business advisory, financial planning, risk & insurance, and wealth creation services.')
+@section('title', 'Business Advisory Services')
+@section('meta_description', 'Explore CBR Advisory services including business advisory, tax advisory, virtual CFO, cash flow planning, structuring and growth strategy.')
+@section('canonical', site_url('/services'))
 
 @section('content')
     <x-ui.page-hero
-        title="Our Services"
-        description="Holistic advisory services designed to grow and protect your wealth."
+        title="Business Advisory Services"
+        description="Practical advice for better cash flow, stronger reporting, smarter structure and confident business decisions."
         :breadcrumbs="[__('Home') => site_route('home'), __('Services') => null]"
     />
 
     <section class="section-padding bg-white">
-        <div class="container-site space-y-16">
+        <div class="container-site">
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @forelse ($services as $service)
-                <article id="{{ $service->slug }}" class="grid gap-8 scroll-mt-24 lg:grid-cols-3">
-                    <div class="card-premium">
+                    <a href="{{ site_route('services.show', ['service' => $service->slug]) }}" class="card-premium group block h-full">
                         <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gold-500/10 text-gold-600">
                             <x-ui.icon :name="$service->icon ?? 'default'" />
                         </div>
-                        <h2 class="text-xl font-semibold">{{ $service->title }}</h2>
+                        <h2 class="text-xl font-semibold text-navy-900 group-hover:text-gold-600">{{ $service->title }}</h2>
                         <p class="mt-3 text-sm text-slate-600">{{ $service->short_description }}</p>
-                    </div>
-                    <div class="lg:col-span-2">
-                        <p class="text-slate-700 leading-relaxed">{{ $service->full_description }}</p>
-                    </div>
-                </article>
+                        <span class="mt-5 inline-flex text-sm font-semibold text-gold-600">Learn more</span>
+                    </a>
             @empty
-                <p class="text-center text-slate-500">{{ __('No services available.') }}</p>
+                    <p class="col-span-full text-center text-slate-500">{{ __('No services available.') }}</p>
             @endforelse
+            </div>
         </div>
     </section>
 
@@ -50,5 +49,12 @@
         </section>
     @endif
 
-    <x-ui.cta title="Start Your Plan" :button-url="site_route('contact')" />
+    <section class="section-padding bg-navy-950 text-white">
+        <div class="container-site max-w-3xl text-center">
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">Need advice?</p>
+            <h2 class="mt-3 font-display text-3xl font-semibold text-white md:text-4xl">Book a business advisory consultation</h2>
+            <p class="mt-4 text-slate-300">Tell us what you need help with and our team will guide you through the next steps.</p>
+            <a href="{{ site_route('contact') }}" class="btn btn-primary btn-lg mt-8">Book a Consultation</a>
+        </div>
+    </section>
 @endsection

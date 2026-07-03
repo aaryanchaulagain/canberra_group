@@ -3,7 +3,9 @@
 namespace Tests\Feature;
 
 use App\Mail\AutoReplyMail;
+use App\Mail\ContactFormMail;
 use App\Mail\LeadNotificationMail;
+use App\Models\Contact;
 use App\Models\Lead;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
@@ -29,7 +31,7 @@ class LeadFormTest extends TestCase
             'phone' => '0400000000',
             'service_type' => 'Tax & Accounting Enquiry',
             'message' => 'I need tax help.',
-            'website' => '',
+            'hp_check' => '',
         ]);
 
         $response->assertRedirect();
@@ -45,13 +47,44 @@ class LeadFormTest extends TestCase
         Mail::assertQueued(AutoReplyMail::class);
     }
 
+    public function test_home_loan_apply_form_works(): void
+    {
+        $this->post('/homeloan/apply', [
+            'name' => 'Bob Buyer',
+            'email' => 'bob@example.com',
+            'phone' => '0400000000',
+            'loan_purpose' => 'First home purchase',
+            'employment_type' => 'Full-time employed',
+            'property_price' => '$600,000',
+            'deposit_amount' => '$60,000',
+            'message' => 'Looking for pre-approval.',
+            'hp_check' => '',
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('leads', [
+            'site_key' => 'cbr-home-loan',
+            'loan_purpose' => 'First home purchase',
+            'employment_type' => 'Full-time employed',
+        ]);
+
+        $this->assertDatabaseHas('contacts', [
+            'site_key' => 'cbr-home-loan',
+            'email' => 'bob@example.com',
+            'subject' => 'Home Loan Application — First home purchase',
+            'status' => 'new',
+        ]);
+
+        Mail::assertQueued(ContactFormMail::class);
+        Mail::assertQueued(AutoReplyMail::class);
+    }
+
     public function test_home_loan_lead_form_works(): void
     {
         $this->post('/homeloan/lead', [
             'name' => 'Bob Buyer',
             'email' => 'bob@example.com',
             'service_type' => 'Home Loan Enquiry',
-            'website' => '',
+            'hp_check' => '',
         ])->assertRedirect();
 
         $this->assertDatabaseHas('leads', [
@@ -66,7 +99,7 @@ class LeadFormTest extends TestCase
             'name' => 'Alice Advisor',
             'email' => 'alice@example.com',
             'service_type' => 'Advisory Enquiry',
-            'website' => '',
+            'hp_check' => '',
         ])->assertRedirect();
 
         $this->assertDatabaseHas('leads', [
@@ -80,7 +113,7 @@ class LeadFormTest extends TestCase
         $response = $this->from('/account')->post('/account/lead', [
             'name' => 'Jane',
             'email' => 'jane@example.com',
-            'website' => '',
+            'hp_check' => '',
         ]);
 
         $response->assertSessionHasErrors('service_type');

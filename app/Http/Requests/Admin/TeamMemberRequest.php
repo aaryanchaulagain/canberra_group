@@ -3,7 +3,8 @@
 namespace App\Http\Requests\Admin;
 
 use App\Enums\ContentStatus;
-use Illuminate\Foundation\Http\FormRequest;
+use App\Models\TeamMember;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class TeamMemberRequest extends AdminSiteFormRequest
@@ -12,6 +13,31 @@ class TeamMemberRequest extends AdminSiteFormRequest
     {
         return true;
     }
+
+  protected function prepareForValidation(): void
+  {
+    parent::prepareForValidation();
+
+    if (! $this->filled('name')) {
+      return;
+    }
+
+    $siteKey = $this->input('site_key');
+    $memberId = $this->route('team_member')?->id;
+    $base = Str::slug($this->string('name')->toString()) ?: 'team-member';
+    $slug = $base;
+    $counter = 1;
+
+    while (TeamMember::query()
+      ->where('site_key', $siteKey)
+      ->where('slug', $slug)
+      ->when($memberId, fn ($query) => $query->where('id', '!=', $memberId))
+      ->exists()) {
+      $slug = $base.'-'.$counter++;
+    }
+
+    $this->merge(['slug' => $slug]);
+  }
 
     /**
      * @return array<string, mixed>

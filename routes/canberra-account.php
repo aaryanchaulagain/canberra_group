@@ -13,7 +13,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/about', AboutController::class)->name('about');
-Route::get('/services', ServiceController::class)->name('services');
+Route::get('/services', [ServiceController::class, 'index'])->name('services');
+Route::get('/services/{service}', [ServiceController::class, 'show'])->name('services.show');
 Route::get('/team', [TeamController::class, 'index'])->name('team');
 Route::get('/team/{member}', [TeamController::class, 'show'])->name('team.show');
 Route::get('/insights', [InsightsController::class, 'index'])->name('insights');

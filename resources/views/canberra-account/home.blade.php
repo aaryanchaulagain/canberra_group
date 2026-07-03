@@ -10,7 +10,8 @@
             <p class="mt-6 text-lg text-slate-300 max-w-2xl leading-relaxed">Canberra Accountants delivers trusted taxation, SMSF, business advisory and wealth strategies — with offices across ACT, NSW, Tasmania and South Australia.</p>
             <div class="mt-10 flex flex-wrap gap-4 relative z-10">
                 <a href="{{ site_url('/contact#consultation-form') }}" class="relative z-10 inline-flex items-center px-8 py-3.5 bg-gold-500 text-navy-950 font-semibold rounded hover:bg-gold-400 transition cursor-pointer">Book Consultation</a>
-                <a href="{{ site_url('/contact') }}" class="relative z-10 inline-flex items-center px-8 py-3.5 border border-white/30 text-white font-semibold rounded hover:bg-white/10 transition cursor-pointer">Contact Us</a>
+                <a href="{{ site_url('/tax-return-form') }}" class="relative z-10 inline-flex items-center px-8 py-3.5 border border-white/30 text-white font-semibold rounded hover:bg-white/10 transition cursor-pointer">Tax Return Form</a>
+                <a href="{{ site_url('/business-form') }}" class="relative z-10 inline-flex items-center px-8 py-3.5 border border-white/30 text-white font-semibold rounded hover:bg-white/10 transition cursor-pointer">Business Form</a>
             </div>
         </div>
     </section>
@@ -110,7 +111,13 @@
 
     <section class="py-24" data-animate>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="font-serif text-3xl text-navy-900 mb-12">Latest Insights</h2>
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+                <div>
+                    <h2 class="font-serif text-3xl text-navy-900">Latest articles</h2>
+                    <p class="mt-2 text-slate-600">Short reads on tax, accounting and business.</p>
+                </div>
+                <a href="{{ site_url('/insights') }}" class="text-sm font-semibold text-gold-600 hover:text-gold-500 shrink-0">View all articles →</a>
+            </div>
             <div class="grid md:grid-cols-3 gap-8">
                 @foreach ($articles as $article)
                     <x-canberra-account.insight-card :article="$article" variant="home" />

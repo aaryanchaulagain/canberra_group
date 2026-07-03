@@ -1,7 +1,10 @@
 <form action="{{ site_route('contact.store') }}" method="POST" class="space-y-5">
     @csrf
 
-    <input type="text" name="website" value="" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+    <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+        <label for="hp_check">Leave blank</label>
+        <input type="text" id="hp_check" name="hp_check" value="" tabindex="-1" autocomplete="off">
+    </div>
 
     <div class="grid gap-5 sm:grid-cols-2">
         <div>

@@ -49,3 +49,19 @@ if (! function_exists('admin_belongs_to_site')) {
     }
   }
 }
+
+if (! function_exists('admin_slug_for_site_key')) {
+  function admin_slug_for_site_key(string $siteKey): ?string
+  {
+    $slug = array_search($siteKey, config('admin.site_slugs', []), true);
+
+    return is_string($slug) ? $slug : null;
+  }
+}
+
+if (! function_exists('enquiry_reference')) {
+  function enquiry_reference(int|string $id): string
+  {
+    return '#'.str_pad((string) $id, 5, '0', STR_PAD_LEFT);
+  }
+}

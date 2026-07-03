@@ -73,6 +73,7 @@ trait SeedsSiteContent
                     'position' => $testimonial['position'] ?? null,
                     'review' => $testimonial['review'],
                     'rating' => $testimonial['rating'] ?? 5,
+                    'image' => $testimonial['image'] ?? null,
                     'status' => ContentStatus::Published,
                 ],
             );

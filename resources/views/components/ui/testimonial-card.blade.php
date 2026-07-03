@@ -7,7 +7,14 @@
         @endfor
     </div>
     <p class="text-sm leading-relaxed text-slate-700">&ldquo;{{ $testimonial->review }}&rdquo;</p>
-    <footer class="mt-6 border-t border-surface-200 pt-4">
+    <footer class="mt-6 border-t border-surface-200 pt-4 flex items-center gap-3">
+        @if ($testimonial->image)
+            <img src="{{ public_upload_url($testimonial->image) }}" alt="{{ $testimonial->name }}" class="h-12 w-12 rounded-full object-cover ring-2 ring-gold-500/20" loading="lazy">
+        @else
+            <div class="h-12 w-12 rounded-full bg-gold-500/10 text-gold-700 flex items-center justify-center text-sm font-semibold">
+                {{ mb_substr($testimonial->name, 0, 1) }}
+            </div>
+        @endif
         <cite class="not-italic">
             <span class="block font-semibold text-navy-900">{{ $testimonial->name }}</span>
             @if ($testimonial->position || $testimonial->company)

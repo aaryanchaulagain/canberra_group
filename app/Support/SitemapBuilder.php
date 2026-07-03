@@ -50,7 +50,9 @@ class SitemapBuilder
                 ['route' => 'home', 'priority' => '1.0', 'changefreq' => 'weekly'],
                 ['route' => 'about', 'priority' => '0.8', 'changefreq' => 'monthly'],
                 ['route' => 'services', 'priority' => '0.9', 'changefreq' => 'weekly'],
-                ['route' => 'loans', 'priority' => '0.9', 'changefreq' => 'weekly'],
+                ['route' => 'calculators', 'priority' => '0.8', 'changefreq' => 'monthly'],
+                ['route' => 'blogs', 'priority' => '0.8', 'changefreq' => 'weekly'],
+                ['route' => 'faqs', 'priority' => '0.7', 'changefreq' => 'monthly'],
                 ['route' => 'contact', 'priority' => '0.8', 'changefreq' => 'monthly'],
             ],
             SiteKey::CbrAdvisory => [
@@ -84,12 +86,18 @@ class SitemapBuilder
             ->published()
             ->orderBy('display_order')
             ->get()
-            ->map(fn (Service $service): array => [
-                'loc' => $this->urls->route('services', [], true, $siteKey).'#'.$service->slug,
-                'lastmod' => $service->updated_at?->toAtomString(),
-                'changefreq' => 'monthly',
-                'priority' => '0.7',
-            ]);
+            ->map(function (Service $service) use ($siteKey): array {
+                $route = $siteKey === SiteKey::CbrHomeLoan
+                    ? $this->urls->route('services.show', ['service' => $service->slug], true, $siteKey)
+                    : $this->urls->route('services', [], true, $siteKey).'#'.$service->slug;
+
+                return [
+                    'loc' => $route,
+                    'lastmod' => $service->updated_at?->toAtomString(),
+                    'changefreq' => 'monthly',
+                    'priority' => '0.7',
+                ];
+            });
     }
 
     /**
@@ -99,7 +107,7 @@ class SitemapBuilder
     {
         $routeName = match ($siteKey) {
             SiteKey::CanberraAccount => 'articles.show',
-            SiteKey::CbrAdvisory => 'blogs.show',
+            SiteKey::CbrAdvisory, SiteKey::CbrHomeLoan => 'blogs.show',
             default => null,
         };
 
