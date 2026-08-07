@@ -21,6 +21,8 @@ class TeamMember extends Model
         'slug',
         'position',
         'bio',
+        'email',
+        'linkedin_url',
         'image',
         'display_order',
         'status',

@@ -300,7 +300,7 @@ class CbrHomeLoanSeeder extends Seeder
 
         $this->seedSettings($siteKey, [
 
-            'contact_email' => 'loans@cbrhomeloan.com',
+            'contact_email' => 'admin@cbrhomeloans.com.au',
 
             'contact_phone' => '+61 2 6200 0002',
 

@@ -8,7 +8,7 @@
             <tr>
                 <th>{{ __('Name') }}</th>
                 <th>{{ __('Service') }}</th>
-                <th>{{ __('Site') }}</th>
+                <th>{{ __('Website') }}</th>
                 <th>{{ __('Status') }}</th>
                 <th>{{ __('Date') }}</th>
                 <th class="text-right">{{ __('Actions') }}</th>
@@ -19,7 +19,7 @@
                 <tr>
                     <td>{{ $lead->name }}</td>
                     <td>{{ $lead->service_type ?: '—' }}</td>
-                    <td>{{ $lead->site_key }}</td>
+                    <td>{{ config("sites.sites.{$lead->site_key}.name") ?? $lead->site_key }}</td>
                     <td>
                         <span @class([
                             'inline-flex rounded-full px-2.5 py-1 text-xs font-semibold capitalize',

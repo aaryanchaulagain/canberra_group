@@ -59,8 +59,11 @@ class SitemapBuilder
                 ['route' => 'home', 'priority' => '1.0', 'changefreq' => 'weekly'],
                 ['route' => 'about', 'priority' => '0.8', 'changefreq' => 'monthly'],
                 ['route' => 'services', 'priority' => '0.9', 'changefreq' => 'weekly'],
-                ['route' => 'blogs', 'priority' => '0.8', 'changefreq' => 'weekly'],
+                ['route' => 'industries', 'priority' => '0.8', 'changefreq' => 'monthly'],
+                ['route' => 'why-choose-us', 'priority' => '0.8', 'changefreq' => 'monthly'],
+                ['route' => 'resources', 'priority' => '0.8', 'changefreq' => 'weekly'],
                 ['route' => 'contact', 'priority' => '0.8', 'changefreq' => 'monthly'],
+                ['route' => 'quote', 'priority' => '0.8', 'changefreq' => 'monthly'],
             ],
         };
 
@@ -87,9 +90,10 @@ class SitemapBuilder
             ->orderBy('display_order')
             ->get()
             ->map(function (Service $service) use ($siteKey): array {
-                $route = $siteKey === SiteKey::CbrHomeLoan
-                    ? $this->urls->route('services.show', ['service' => $service->slug], true, $siteKey)
-                    : $this->urls->route('services', [], true, $siteKey).'#'.$service->slug;
+                $route = match ($siteKey) {
+                    SiteKey::CbrHomeLoan, SiteKey::CbrAdvisory => $this->urls->route('services.show', ['service' => $service->slug], true, $siteKey),
+                    default => $this->urls->route('services', [], true, $siteKey).'#'.$service->slug,
+                };
 
                 return [
                     'loc' => $route,
@@ -107,7 +111,8 @@ class SitemapBuilder
     {
         $routeName = match ($siteKey) {
             SiteKey::CanberraAccount => 'articles.show',
-            SiteKey::CbrAdvisory, SiteKey::CbrHomeLoan => 'blogs.show',
+            SiteKey::CbrAdvisory => 'resources.show',
+            SiteKey::CbrHomeLoan => 'blogs.show',
             default => null,
         };
 

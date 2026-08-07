@@ -115,25 +115,14 @@ if (! function_exists('subsites')) {
 
 if (! function_exists('owner_notification_emails')) {
     /**
+     * Trusted owner notification recipients for a site.
+     * Never accepts a client-supplied recipient email.
+     *
      * @return array<int, string>
      */
     function owner_notification_emails(SiteKey|string|null $site = null): array
     {
-        $emails = collect();
-
-        $adminEmail = config('notifications.admin_email');
-        if (is_string($adminEmail) && filter_var($adminEmail, FILTER_VALIDATE_EMAIL)) {
-            $emails->push($adminEmail);
-        }
-
-        if ($site !== null) {
-            $siteEmail = site_setting('contact_email', null, $site);
-            if (is_string($siteEmail) && filter_var($siteEmail, FILTER_VALIDATE_EMAIL)) {
-                $emails->push($siteEmail);
-            }
-        }
-
-        return $emails->unique()->values()->all();
+        return app(\App\Support\SiteOwnerMailResolver::class)->recipientsFor($site);
     }
 }
 
@@ -148,6 +137,14 @@ if (! function_exists('insight_category_label')) {
             'tax-insights' => 'Tax tips',
             'business-advice' => 'Business advice',
             'smsf' => 'SMSF',
+            'guides' => 'Asset Finance Guide',
+            'structures' => 'Finance Structures',
+            'equipment' => 'Equipment Finance',
+            'vehicles' => 'Vehicle Finance',
+            'trucks' => 'Truck Finance',
+            'machinery' => 'Machinery Finance',
+            'business' => 'Business Growth',
+            'insights' => 'Business Insights',
             default => ucwords(str_replace('-', ' ', $category)),
         };
     }

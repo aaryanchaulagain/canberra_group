@@ -24,6 +24,8 @@ class Testimonial extends Model
         'rating',
         'image',
         'status',
+        'is_featured',
+        'display_order',
     ];
 
     protected function casts(): array
@@ -31,11 +33,29 @@ class Testimonial extends Model
         return [
             'rating' => 'integer',
             'status' => ContentStatus::class,
+            'is_featured' => 'boolean',
+            'display_order' => 'integer',
         ];
     }
 
     public function site(): BelongsTo
     {
         return $this->belongsTo(Site::class, 'site_key', 'site_key');
+    }
+
+    public function scopeFeatured($query)
+    {
+        return $query->where('is_featured', true);
+    }
+
+    public function initials(): string
+    {
+        $parts = preg_split('/\s+/', trim($this->name)) ?: [];
+
+        return strtoupper(collect($parts)
+            ->filter(fn (string $part) => $part !== '')
+            ->take(2)
+            ->map(fn (string $part) => mb_substr($part, 0, 1))
+            ->implode(''));
     }
 }

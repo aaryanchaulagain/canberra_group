@@ -24,12 +24,20 @@ class SiteUrlGenerator
             return route($routeName, $parameters, $absolute);
         }
 
-        if ($this->sites->usesDomainRouting() && $absolute) {
+        if ($this->sites->usesDomainRouting()) {
             if ($this->sites->usesLocalPathLinks()) {
-                return url(route($routeName, $parameters, false), [], $absolute);
+                $pathRouteName = $this->pathVariantRouteName($routeName);
+
+                if (Route::has($pathRouteName)) {
+                    $relative = route($pathRouteName, $parameters, false);
+
+                    return $absolute ? url($relative) : $relative;
+                }
             }
 
-            return $this->absoluteRouteOnSiteHost($routeName, $parameters);
+            if ($absolute) {
+                return $this->absoluteRouteOnSiteHost($routeName, $parameters);
+            }
         }
 
         return route($routeName, $parameters, $absolute);
@@ -65,9 +73,27 @@ class SiteUrlGenerator
             return $this->pathModeUrl($siteKey, $path, $absolute);
         }
 
-        $url = $this->sites->absoluteUrl($host, $path);
+        $built = $this->sites->absoluteUrl($host, $path);
 
-        return $absolute ? $url : Str::after($url, '://');
+        return $absolute ? $built : Str::after($built, '://');
+    }
+
+    /**
+     * Convert cbr-advisory.home → cbr-advisory.path.home for local dual path routes.
+     */
+    public function pathVariantRouteName(string $routeName): string
+    {
+        $parts = explode('.', $routeName, 2);
+
+        if (count($parts) === 2 && SiteKey::tryFrom($parts[0]) !== null) {
+            if (str_starts_with($parts[1], 'path.')) {
+                return $routeName;
+            }
+
+            return $parts[0].'.path.'.$parts[1];
+        }
+
+        return $routeName;
     }
 
     protected function pathModeUrl(SiteKey $site, string $path, bool $absolute): string
@@ -78,13 +104,22 @@ class SiteUrlGenerator
             $prefixed = '/'.$prefix;
 
             if ($path === '/' || $path === $prefixed || str_starts_with($path, $prefixed.'/')) {
-                return url($path === '/' ? $prefixed : $path, [], $absolute);
+                $path = $path === '/' ? $prefixed : $path;
+            } else {
+                $path = $prefixed.($path === '/' ? '' : $path);
             }
-
-            $path = $prefixed.($path === '/' ? '' : $path);
         }
 
-        return url($path, [], $absolute);
+        // IMPORTANT: url() third arg is $secure, NOT $absolute.
+        $generated = url($path);
+
+        if ($absolute) {
+            return $generated;
+        }
+
+        $parts = parse_url($generated);
+
+        return ($parts['path'] ?? '/').(isset($parts['query']) ? '?'.$parts['query'] : '');
     }
 
     protected function absoluteRouteOnSiteHost(string $routeName, array $parameters): string

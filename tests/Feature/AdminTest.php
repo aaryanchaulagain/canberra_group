@@ -53,6 +53,12 @@ class AdminTest extends TestCase
             '/admin/canberra-account/testimonials',
             '/admin/canberra-account/faqs',
             '/admin/canberra-account/contacts',
+            '/admin/cbr-advisory/overview',
+            '/admin/cbr-advisory/insights',
+            '/admin/cbr-advisory/about',
+            '/admin/cbr-advisory/team',
+            '/admin/cbr-advisory/testimonials',
+            '/admin/cbr-advisory/contacts',
             '/admin/canberra-group/companies',
             '/admin/canberra-group/contacts',
             '/admin/sites',
@@ -178,5 +184,90 @@ class AdminTest extends TestCase
             ->assertOk()
             ->assertSee(public_upload_url($article->image), false)
             ->assertDontSee('storage/storage/', false);
+    }
+
+    public function test_asset_finance_admin_can_publish_article_and_draft_is_hidden_publicly(): void
+    {
+        $draft = \App\Models\Article::query()->create([
+            'site_key' => 'cbr-advisory',
+            'title' => 'Draft Asset Finance Guide',
+            'slug' => 'draft-asset-finance-guide',
+            'excerpt' => 'Draft only',
+            'content' => '<p>Hidden draft</p>',
+            'status' => \App\Enums\ContentStatus::Draft,
+            'published_at' => now(),
+        ]);
+
+        $this->get('/asset-finance/resources/'.$draft->slug)->assertNotFound();
+
+        $this->actingAs($this->admin)
+            ->put("/admin/cbr-advisory/insights/{$draft->id}", [
+                'site_key' => 'cbr-advisory',
+                'title' => $draft->title,
+                'status' => 'published',
+                'excerpt' => $draft->excerpt,
+                'content' => $draft->content,
+                'is_featured' => '1',
+                'published_at' => now()->format('Y-m-d\TH:i'),
+            ])
+            ->assertRedirect()
+            ->assertSessionHasNoErrors();
+
+        $this->get('/asset-finance/resources/'.$draft->slug)->assertOk();
+        $this->assertDatabaseHas('articles', [
+            'id' => $draft->id,
+            'status' => 'published',
+            'is_featured' => 1,
+        ]);
+    }
+
+    public function test_asset_finance_admin_can_update_about_ceo_settings(): void
+    {
+        $this->actingAs($this->admin)
+            ->put('/admin/cbr-advisory/about', [
+                'ceo_name' => 'Alex Example',
+                'ceo_title' => 'Chief Executive Officer',
+                'ceo_company_label' => 'CBR Asset Finance',
+                'ceo_quote' => 'Clear information supports better decisions.',
+                'ceo_bio' => "First paragraph.\n\nSecond paragraph.",
+            ])
+            ->assertRedirect()
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('settings', [
+            'site_key' => 'cbr-advisory',
+            'key' => 'ceo_name',
+            'value' => 'Alex Example',
+        ]);
+
+        $this->get('/asset-finance/about')
+            ->assertOk()
+            ->assertSee('Alex Example');
+    }
+
+    public function test_unpublished_testimonial_is_hidden_on_asset_finance_home(): void
+    {
+        \App\Models\Testimonial::query()->create([
+            'site_key' => 'cbr-advisory',
+            'name' => 'Hidden Client',
+            'review' => 'This should not appear publicly.',
+            'status' => \App\Enums\ContentStatus::Draft,
+            'is_featured' => true,
+        ]);
+
+        \App\Models\Testimonial::query()->create([
+            'site_key' => 'cbr-advisory',
+            'name' => 'Visible Client',
+            'company' => 'Visible Co',
+            'review' => 'Clear and professional support throughout.',
+            'status' => \App\Enums\ContentStatus::Published,
+            'is_featured' => true,
+            'display_order' => 1,
+        ]);
+
+        $this->get('/asset-finance')
+            ->assertOk()
+            ->assertSee('Visible Client')
+            ->assertDontSee('Hidden Client');
     }
 }

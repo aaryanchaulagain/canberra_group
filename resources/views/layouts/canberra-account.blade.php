@@ -55,7 +55,7 @@
     @stack('styles')
     <style>[x-cloak]{display:none!important}</style>
 </head>
-<body class="font-sans text-slate-800 bg-white antialiased" x-data="{ mobileOpen: false, servicesOpen: false }">
+<body class="font-sans text-slate-800 bg-white antialiased" x-data="{ mobileOpen: false, servicesOpen: false, mobileServicesOpen: false }">
     <x-canberra-account.site-header />
 
     <main>

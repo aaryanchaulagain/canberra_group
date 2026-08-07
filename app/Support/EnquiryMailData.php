@@ -20,6 +20,12 @@ class EnquiryMailData
 
     public function siteName(): string
     {
+        $fromConfig = config("sites.sites.{$this->submission->site_key}.name");
+
+        if (is_string($fromConfig) && $fromConfig !== '') {
+            return $fromConfig;
+        }
+
         return (string) (Site::query()
             ->where('site_key', $this->submission->site_key)
             ->value('name') ?? $this->submission->site_key);

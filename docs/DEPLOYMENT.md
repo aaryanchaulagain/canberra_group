@@ -29,7 +29,7 @@ Add these lines to your hosts file:
 127.0.0.1 canberragroup.test
 127.0.0.1 canberraaccount.canberragroup.test
 127.0.0.1 cbrhomeloan.canberragroup.test
-127.0.0.1 cbradvisory.canberragroup.test
+127.0.0.1 assetfinance.canberragroup.test
 ```
 
 Then start the server:
@@ -46,7 +46,7 @@ Open in browser:
 | http://canberragroup.test:8000 | Main site |
 | http://canberraaccount.canberragroup.test:8000 | Canberra Account |
 | http://cbrhomeloan.canberragroup.test:8000 | CBR Home Loan |
-| http://cbradvisory.canberragroup.test:8000 | CBR Advisory |
+| http://assetfinance.canberragroup.test:8000 | CBR Asset Finance |
 | http://canberragroup.test:8000/admin | Admin |
 
 Clicking **Canberra Account** on the main homepage will navigate to `canberraaccount.canberragroup.test` (full subdomain), not `/account`.
@@ -112,7 +112,8 @@ SITE_BASE_DOMAIN=canberragroup.com.au
 SITE_SCHEME=https
 SITE_ACCOUNT_SUBDOMAIN=canberraaccount
 SITE_HOMELOAN_SUBDOMAIN=cbrhomeloan
-SITE_ADVISORY_SUBDOMAIN=cbradvisory
+SITE_ASSET_FINANCE_SUBDOMAIN=assetfinance
+SITE_ADVISORY_SUBDOMAIN=assetfinance
 ```
 
 ### Path mode (alternative)
@@ -131,7 +132,8 @@ URLs become `canberragroup.com.au/account` instead of `canberraaccount.canberrag
 ```env
 SITE_ACCOUNT_DOMAIN=canberraaccount.com.au
 SITE_HOMELOAN_DOMAIN=cbrhomeloan.com.au
-SITE_ADVISORY_DOMAIN=cbradvisory.com.au
+SITE_ASSET_FINANCE_DOMAIN=
+SITE_ADVISORY_DOMAIN=
 ```
 
 ---
@@ -234,7 +236,7 @@ Add to crontab (`crontab -e`):
 | `https://canberragroup.com.au/` | Main site (Canberra Financial Group) |
 | `https://canberraaccount.canberragroup.com.au/` | Canberra Account |
 | `https://cbrhomeloan.canberragroup.com.au/` | CBR Home Loan |
-| `https://cbradvisory.canberragroup.com.au/` | CBR Advisory |
+| `https://assetfinance.canberragroup.com.au/` | CBR Asset Finance |
 | `https://canberragroup.com.au/admin` | Admin dashboard |
 
 Create DNS A or CNAME records:
@@ -242,7 +244,7 @@ Create DNS A or CNAME records:
 - `canberragroup.com.au` → server IP
 - `canberraaccount.canberragroup.com.au` → server IP (or wildcard `*.canberragroup.com.au`)
 - `cbrhomeloan.canberragroup.com.au` → server IP
-- `cbradvisory.canberragroup.com.au` → server IP
+- `assetfinance.canberragroup.com.au` → server IP
 
 ### Path mode (single domain)
 
@@ -251,7 +253,7 @@ Create DNS A or CNAME records:
 | `https://canberragroup.com.au/` | Main site |
 | `https://canberragroup.com.au/account` | Canberra Account |
 | `https://canberragroup.com.au/homeloan` | CBR Home Loan |
-| `https://canberragroup.com.au/advisory` | CBR Advisory |
+| `https://canberragroup.com.au/asset-finance` | CBR Asset Finance |
 | `https://yourdomain.com/admin` | Admin dashboard |
 
 ### Subdomain mode
@@ -261,7 +263,7 @@ Create A or CNAME records:
 - `yourdomain.com` → server IP
 - `canberraaccount.yourdomain.com` → server IP
 - `cbrhomeloan.yourdomain.com` → server IP
-- `cbradvisory.yourdomain.com` → server IP
+- `assetfinance.yourdomain.com` → server IP
 
 ### SSL / HTTPS
 

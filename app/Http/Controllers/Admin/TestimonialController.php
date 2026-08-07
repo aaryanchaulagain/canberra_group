@@ -47,7 +47,10 @@ class TestimonialController extends Controller
             );
         }
 
-        Testimonial::query()->create($data);
+        Testimonial::query()->create(array_merge($data, [
+            'is_featured' => $request->boolean('is_featured'),
+            'display_order' => (int) ($data['display_order'] ?? 0),
+        ]));
 
         return $this->redirectToAdminModule('testimonials', __('Testimonial created successfully.'));
     }
@@ -68,6 +71,9 @@ class TestimonialController extends Controller
 
         $data = $request->validated();
         unset($data['image']);
+
+        $data['is_featured'] = $request->boolean('is_featured');
+        $data['display_order'] = (int) ($data['display_order'] ?? 0);
 
         if ($request->hasFile('image')) {
             $this->deletePublicUpload($testimonial->image);

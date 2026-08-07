@@ -40,6 +40,8 @@ class ArticleController extends Controller
     {
         $data = $request->validated();
         unset($data['image']);
+        $data['is_featured'] = $request->boolean('is_featured');
+        $data['content'] = $this->sanitizeArticleHtml($data['content'] ?? null);
 
         if ($request->hasFile('image')) {
             $data['image'] = $this->publicAssetPath(
@@ -49,7 +51,7 @@ class ArticleController extends Controller
 
         Article::query()->create($data);
 
-        return $this->redirectToAdminModule('insights', __('Insight created successfully.'));
+        return $this->redirectToAdminModule('insights', __('Article created successfully.'));
     }
 
     public function edit(string $siteSlug, Article $insight): View
@@ -68,6 +70,8 @@ class ArticleController extends Controller
 
         $data = $request->validated();
         unset($data['image']);
+        $data['is_featured'] = $request->boolean('is_featured');
+        $data['content'] = $this->sanitizeArticleHtml($data['content'] ?? null);
 
         if ($request->hasFile('image')) {
             $this->deletePublicUpload($insight->image);
@@ -78,7 +82,7 @@ class ArticleController extends Controller
 
         $insight->update($data);
 
-        return $this->redirectToAdminModule('insights', __('Insight updated successfully.'));
+        return $this->redirectToAdminModule('insights', __('Article updated successfully.'));
     }
 
     public function destroy(string $siteSlug, Article $insight): RedirectResponse
@@ -87,6 +91,15 @@ class ArticleController extends Controller
         $this->deletePublicUpload($insight->image);
         $insight->delete();
 
-        return $this->redirectToAdminModule('insights', __('Insight deleted successfully.'));
+        return $this->redirectToAdminModule('insights', __('Article deleted successfully.'));
+    }
+
+    protected function sanitizeArticleHtml(?string $html): ?string
+    {
+        if ($html === null || $html === '') {
+            return $html;
+        }
+
+        return strip_tags($html, '<p><br><h2><h3><strong><b><em><i><ul><ol><li><a><blockquote>');
     }
 }

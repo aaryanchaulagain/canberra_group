@@ -30,14 +30,15 @@ trait StoresLeadSubmission
         app(FormSubmissionLogger::class)->logLead($request, $siteKey, $lead->id);
 
         $leadId = $lead->id;
-        $ownerEmails = owner_notification_emails($siteKey);
 
-        dispatch(function () use ($leadId, $ownerEmails): void {
+        dispatch(function () use ($leadId, $siteKey): void {
             $lead = Lead::query()->find($leadId);
 
             if (! $lead) {
                 return;
             }
+
+            $ownerEmails = owner_notification_emails($siteKey);
 
             if ($ownerEmails !== []) {
                 Mail::to($ownerEmails)->send(new LeadNotificationMail($lead));

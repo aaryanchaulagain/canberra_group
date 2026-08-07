@@ -61,5 +61,7 @@ class DomainRoutingTest extends TestCase
         $this->assertSame(SiteKey::CanberraAccount, $manager->resolveSiteIdentifier('account'));
         $this->assertSame(SiteKey::CbrHomeLoan, $manager->resolveSiteIdentifier('cbrhomeloan'));
         $this->assertSame(SiteKey::CbrAdvisory, $manager->resolveSiteIdentifier('cbr-advisory'));
+        $this->assertSame(SiteKey::CbrAdvisory, $manager->resolveSiteIdentifier('asset-finance'));
+        $this->assertSame(SiteKey::CbrAdvisory, $manager->resolveSiteIdentifier('assetfinance'));
     }
 }

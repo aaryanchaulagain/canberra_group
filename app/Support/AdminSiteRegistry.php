@@ -97,8 +97,17 @@ class AdminSiteRegistry
     return $config;
   }
 
-  public function moduleLabel(string $module): string
+  public function moduleLabel(string $module, ?string $siteKey = null): string
   {
+    $siteKey ??= request()->attributes->get('admin_site_key');
+
+    if (is_string($siteKey) && $siteKey !== '') {
+      $override = config("admin.module_label_overrides.{$siteKey}.{$module}");
+      if (is_string($override) && $override !== '') {
+        return $override;
+      }
+    }
+
     return (string) ($this->moduleConfig($module)['label'] ?? ucfirst($module));
   }
 
@@ -129,8 +138,16 @@ class AdminSiteRegistry
       }
 
       $module = $fallbackModule;
-      $action = 'index';
+      $action = $module === 'about' ? 'edit' : 'index';
       $parameters = [];
+    }
+
+    if ($module === 'overview') {
+      return route('admin.site.overview', array_merge(['siteSlug' => $siteSlug], $parameters));
+    }
+
+    if ($module === 'about' && in_array($action, ['index', 'edit'], true)) {
+      return route('admin.site.about.edit', array_merge(['siteSlug' => $siteSlug], $parameters));
     }
 
     return route(

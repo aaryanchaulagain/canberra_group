@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10213C"/>
+      <stop offset="100%" stop-color="#071426"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#bg)"/>
+  <path d="M120 760h660l-40 90H160z" fill="#0B1930" stroke="#C99445" stroke-opacity=".4"/>
+  <rect x="180" y="520" width="540" height="240" rx="28" fill="#0B1930" stroke="#C99445" stroke-opacity=".35"/>
+  <circle cx="260" cy="780" r="48" stroke="#C99445" stroke-opacity=".5"/>
+  <circle cx="640" cy="780" r="48" stroke="#C99445" stroke-opacity=".5"/>
+  <text x="450" y="430" text-anchor="middle" fill="#E2B85F" font-family="Georgia, serif" font-size="36">Commercial Assets</text>
+  <text x="450" y="480" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="20">Vehicles · Equipment · Machinery</text>
+</svg>

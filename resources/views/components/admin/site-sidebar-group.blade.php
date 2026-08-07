@@ -28,7 +28,7 @@
                 <x-admin.module-link
                     :site-slug="$site['slug']"
                     :module="$module"
-                    :label="$moduleConfig[$module]['label'] ?? ucfirst($module)"
+                    :label="app(\App\Support\AdminSiteRegistry::class)->moduleLabel($module, $site['site_key'])"
                     :icon="$moduleConfig[$module]['icon'] ?? ''"
                 />
             @endif

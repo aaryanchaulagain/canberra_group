@@ -58,7 +58,9 @@ class TeamMemberRequest extends AdminSiteFormRequest
             ],
             'position' => ['nullable', 'string', 'max:255'],
             'bio' => ['nullable', 'string'],
-            'image' => ['nullable', 'image', 'max:4096'],
+            'email' => ['nullable', 'email', 'max:255'],
+            'linkedin_url' => ['nullable', 'url', 'max:255'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'display_order' => ['required', 'integer', 'min:0', 'max:9999'],
             'status' => ['required', Rule::enum(ContentStatus::class)],
         ];

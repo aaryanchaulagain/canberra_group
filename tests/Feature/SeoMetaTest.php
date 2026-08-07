@@ -35,7 +35,7 @@ class SeoMetaTest extends TestCase
 
     public function test_blog_page_has_open_graph_tags(): void
     {
-        $this->get('/advisory/blogs/retirement-income-basics')
+        $this->get('/asset-finance/resources/what-is-asset-finance')
             ->assertOk()
             ->assertSee('property="og:title"', false)
             ->assertSee('name="twitter:card"', false);

@@ -11,7 +11,7 @@ Generated after subdomain implementation. All **43 tests passing**.
 | `main-site` | Canberra Financial Group | `canberragroup.com.au` | `/` |
 | `canberra-account` | Canberra Account | `canberraaccount.canberragroup.com.au` | `/account` |
 | `cbr-home-loan` | CBR Home Loan | `cbrhomeloan.canberragroup.com.au` | `/homeloan` |
-| `cbr-advisory` | CBR Advisory | `cbradvisory.canberragroup.com.au` | `/advisory` |
+| `cbr-advisory` | CBR Asset Finance | `assetfinance.canberragroup.com.au` | `/asset-finance` |
 
 Each site entry includes: `site_key`, `name`, `subdomain`, `domain` (optional apex override), `path_prefix`, `logo`, `theme_color`, `key_services`, `seo`, `active`, `view_namespace`, `routes_file`.
 
@@ -51,7 +51,7 @@ APP_URL=https://canberragroup.com.au
 ```
 site_url('account')           → https://canberraaccount.canberragroup.com.au/
 site_url('homeloan')          → https://cbrhomeloan.canberragroup.com.au/
-site_url('advisory')          → https://cbradvisory.canberragroup.com.au/
+site_url('cbr-advisory')      → https://assetfinance.canberragroup.com.au/
 site_url('canberra-account')  → https://canberraaccount.canberragroup.com.au/
 site_url('main-site')         → https://canberragroup.com.au/
 site_route('home', [], true, 'cbr-home-loan') → https://cbrhomeloan.canberragroup.com.au/
@@ -91,7 +91,7 @@ site_route('home', [], true, 'cbr-home-loan') → https://cbrhomeloan.canberragr
 | GET | `/about`, `/services`, `/loans`, `/contact` | `cbr-home-loan.*` |
 | POST | `/lead` | `cbr-home-loan.lead.store` |
 
-### CBR Advisory — `cbradvisory.canberragroup.com.au`
+### CBR Asset Finance — `assetfinance.canberragroup.com.au`
 
 | Method | URI | Route Name |
 |--------|-----|------------|
@@ -129,7 +129,7 @@ site_route('home', [], true, 'cbr-home-loan') → https://cbrhomeloan.canberragr
 
 ### Main site navbar
 
-Home → Canberra Account → CBR Home Loan → CBR Advisory → Contact
+Home → Canberra Account → CBR Home Loan → CBR Asset Finance → Contact
 
 All company links use `site_url($subsiteKey)` — no hardcoded domains.
 
@@ -159,7 +159,7 @@ SITE_ROUTING_MODE=path
 SITE_BASE_DOMAIN=localhost
 ```
 
-URLs: `http://localhost/account`, `/homeloan`, `/advisory`
+URLs: `http://localhost/account`, `/homeloan`, `/asset-finance`
 
 ### Domain mode
 
@@ -174,7 +174,7 @@ Hosts file (`canberragroup.test`):
 127.0.0.1 canberragroup.test
 127.0.0.1 canberraaccount.canberragroup.test
 127.0.0.1 cbrhomeloan.canberragroup.test
-127.0.0.1 cbradvisory.canberragroup.test
+127.0.0.1 assetfinance.canberragroup.test
 ```
 
 Or with `SITE_BASE_DOMAIN=localhost`:
@@ -182,7 +182,7 @@ Or with `SITE_BASE_DOMAIN=localhost`:
 ```
 http://canberraaccount.localhost:8000
 http://cbrhomeloan.localhost:8000
-http://cbradvisory.localhost:8000
+http://assetfinance.localhost:8000
 ```
 
 On `127.0.0.1` / `localhost`, cross-site links automatically use path URLs (`/account`) for convenience without hosts file.

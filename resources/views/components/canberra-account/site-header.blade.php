@@ -48,14 +48,28 @@
         <div class="pb-3 border-b border-slate-100">
             <x-canberra-account.site-logo variant="compact" :link="true" />
         </div>
-        <a href="{{ site_url('/about') }}" class="block py-2">About Us</a>
-        <a href="{{ site_url('/services') }}" class="block py-2">Services</a>
-        <a href="{{ site_url('/team') }}" class="block py-2">Team</a>
-        <a href="{{ site_url('/insights') }}" class="block py-2">Insights</a>
-        <a href="{{ site_url('/companies') }}" class="block py-2">Our Companies</a>
-        <a href="{{ site_url('/tax-return-form') }}" class="block py-2">Tax Return Form</a>
-        <a href="{{ site_url('/business-form') }}" class="block py-2">Business Form</a>
-        <a href="{{ site_url('main-site') }}" class="block py-2 text-gold-600 font-medium border-t border-slate-200 pt-3 mt-1">Back to Group</a>
-        <a href="{{ site_url('/contact') }}" class="block w-full text-center py-3 mt-2 bg-navy-900 text-white font-semibold rounded-lg hover:bg-navy-800">Contact</a>
+        <a href="{{ site_url('/about') }}" class="block py-2" @click="mobileOpen = false">About Us</a>
+
+        <button type="button" class="flex w-full items-center justify-between py-2 text-left font-medium" @click="mobileServicesOpen = ! mobileServicesOpen" :aria-expanded="(mobileServicesOpen ?? false).toString()">
+            <span>Our Services</span>
+            <svg class="h-4 w-4 transition" :class="{ 'rotate-180': mobileServicesOpen }" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div x-show="mobileServicesOpen" x-cloak class="space-y-1 border-l border-slate-200 pl-3">
+            <a href="{{ site_url('/services/taxation-advisory-compliance') }}" class="block py-2 text-sm" @click="mobileOpen = false">Taxation Advisory &amp; Compliance</a>
+            <a href="{{ site_url('/services/self-managed-super-funds-smsf') }}" class="block py-2 text-sm" @click="mobileOpen = false">Self-Managed Super Funds (SMSF)</a>
+            <a href="{{ site_url('/services/business-advisory-growth-strategy') }}" class="block py-2 text-sm" @click="mobileOpen = false">Business Advisory &amp; Growth Advisory</a>
+            <a href="{{ site_url('/services/accounting-financial-reporting') }}" class="block py-2 text-sm" @click="mobileOpen = false">Accounting &amp; Financial Reporting</a>
+            <a href="{{ site_url('/services/business-structuring-asset-protection') }}" class="block py-2 text-sm" @click="mobileOpen = false">Business Structuring &amp; Asset Protection</a>
+            <a href="{{ site_url('/services/tax-planning-wealth-strategies') }}" class="block py-2 text-sm" @click="mobileOpen = false">Tax Planning &amp; Wealth Strategies</a>
+            <a href="{{ site_url('/services') }}" class="block py-2 text-sm font-semibold text-gold-600" @click="mobileOpen = false">View All Services</a>
+        </div>
+
+        <a href="{{ site_url('/team') }}" class="block py-2" @click="mobileOpen = false">Team</a>
+        <a href="{{ site_url('/insights') }}" class="block py-2" @click="mobileOpen = false">Insights</a>
+        <a href="{{ site_url('/companies') }}" class="block py-2" @click="mobileOpen = false">Our Companies</a>
+        <a href="{{ site_url('/tax-return-form') }}" class="block py-2" @click="mobileOpen = false">Tax Return Form</a>
+        <a href="{{ site_url('/business-form') }}" class="block py-2" @click="mobileOpen = false">Business Form</a>
+        <a href="{{ site_url('main-site') }}" class="block py-2 text-gold-600 font-medium border-t border-slate-200 pt-3 mt-1" @click="mobileOpen = false">Back to Group</a>
+        <a href="{{ site_url('/contact') }}" class="block w-full text-center py-3 mt-2 bg-navy-900 text-white font-semibold rounded-lg hover:bg-navy-800" @click="mobileOpen = false">Contact</a>
     </div>
 </header>

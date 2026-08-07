@@ -8,9 +8,9 @@
 <form method="GET" class="admin-card mb-6 flex flex-wrap items-end gap-4">
     @if (count($siteOptions) && ! $scopedToSite)
         <div class="min-w-[160px] flex-1">
-            <label for="site_key" class="form-label">{{ __('Site') }}</label>
+            <label for="site_key" class="form-label">{{ __('Website') }}</label>
             <select name="site_key" id="site_key" class="form-select">
-                <option value="">{{ __('All sites') }}</option>
+                <option value="">{{ __('All Websites') }}</option>
                 @foreach ($siteOptions as $key => $label)
                     <option value="{{ $key }}" @selected(request('site_key') === $key)>{{ $label }}</option>
                 @endforeach

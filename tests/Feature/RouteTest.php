@@ -25,7 +25,8 @@ class RouteTest extends TestCase
     {
         $this->get('/account')->assertOk();
         $this->get('/homeloan')->assertOk();
-        $this->get('/advisory')->assertOk();
+        $this->get('/asset-finance')->assertOk();
+        $this->get('/advisory')->assertRedirect('/asset-finance');
     }
 
     public function test_auth_login_page_returns_success(): void

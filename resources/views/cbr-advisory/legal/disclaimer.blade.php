@@ -1,7 +1,7 @@
 @extends('layouts.master')
 
 @section('title', 'Disclaimer')
-@section('meta_description', 'General information disclaimer for CBR Advisory.')
+@section('meta_description', 'General information disclaimer for CBR Asset Finance.')
 @section('canonical', site_url('/disclaimer'))
 
 @section('content')
@@ -13,10 +13,11 @@
 
     <section class="section-padding bg-white">
         <div class="container-site max-w-3xl prose prose-slate">
-            <p>The information on this website is general in nature and does not consider your personal or business circumstances. Please speak with a qualified adviser before making financial, tax or business decisions.</p>
-            <p>CBR Advisory does not guarantee tax savings, profit growth, finance approval, ATO outcomes or any specific business result. Outcomes depend on your circumstances, records, decisions and external factors.</p>
-            <p>Nothing on this website is intended to be financial product advice or investment advice. If you require advice in those areas, please speak with an appropriately licensed professional.</p>
+            <p>{{ config('cbr-asset-finance.compliance.disclaimer') }}</p>
+            <p>CBR Asset Finance does not guarantee approval, interest rates, settlement timing, tax outcomes or any specific financial result. Outcomes depend on your circumstances, the asset, lender criteria and external factors.</p>
+            <p>Nothing on this website is intended to be personal financial product advice. If you require personal advice, please speak with an appropriately licensed professional.</p>
             <p>Any examples or resources are provided for general education only and should not be relied on as a substitute for professional advice.</p>
+            <p>Speak with your accountant or tax adviser regarding the tax treatment of any finance arrangement.</p>
         </div>
     </section>
 @endsection

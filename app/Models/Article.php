@@ -26,6 +26,7 @@ class Article extends Model
         'meta_title',
         'meta_description',
         'status',
+        'is_featured',
         'published_at',
     ];
 
@@ -33,6 +34,7 @@ class Article extends Model
     {
         return [
             'status' => ContentStatus::class,
+            'is_featured' => 'boolean',
             'published_at' => 'datetime',
         ];
     }
@@ -40,5 +42,20 @@ class Article extends Model
     public function site(): BelongsTo
     {
         return $this->belongsTo(Site::class, 'site_key', 'site_key');
+    }
+
+    public function scopeFeatured($query)
+    {
+        return $query->where('is_featured', true);
+    }
+
+    public function scopeLive($query)
+    {
+        return $query
+            ->published()
+            ->where(function ($builder): void {
+                $builder->whereNull('published_at')
+                    ->orWhere('published_at', '<=', now());
+            });
     }
 }

@@ -1,73 +1,158 @@
 <?php
 
+
+
 namespace App\Http\Controllers\Concerns;
 
+
+
 use App\Enums\ContactStatus;
+
 use App\Http\Requests\ContactRequest;
-use App\Mail\AutoReplyMail;
-use App\Mail\ContactFormMail;
+
 use App\Models\Contact;
+
+use App\Services\ContactNotificationService;
+
 use App\Services\FormSubmissionLogger;
+
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Mail;
+
+
 
 trait StoresContactSubmission
+
 {
-    protected function storeContact(ContactRequest $request): RedirectResponse
+
+    protected function storeContact(ContactRequest $request, string $redirectRoute = 'contact'): RedirectResponse
+
     {
+
         $siteKey = $this->resolveSiteKey()->value;
 
-        $subject = $request->validated('subject') ?: $request->validated('service_interested');
-        $message = $request->validated('message');
+        $data = $request->safe()->all();
 
-        if ($company = $request->validated('company')) {
-            $message = "Company: {$company}\n\n{$message}";
+
+
+        $subject = ($data['subject'] ?? null) ?: ($data['service_interested'] ?? null);
+
+        $message = $data['message'];
+
+
+
+        $extraLines = [];
+
+
+
+        foreach ([
+
+            'company' => 'Company',
+
+            'abn' => 'ABN',
+
+            'finance_type' => 'Finance type',
+
+            'service_slug' => 'Service',
+
+            'asset_type' => 'Asset type',
+
+            'asset_description' => 'Asset description',
+
+            'asset_condition' => 'Asset condition',
+
+            'estimated_purchase_price' => 'Estimated purchase price',
+
+            'deposit_contribution' => 'Deposit / contribution',
+
+            'business_trading_time' => 'Business trading time',
+
+            'business_stage' => 'Business stage',
+
+            'preferred_contact_method' => 'Preferred contact method',
+
+            'best_time_to_contact' => 'Best time to contact',
+
+        ] as $field => $label) {
+
+            $value = $data[$field] ?? null;
+
+            if ($value) {
+
+                $extraLines[] = "{$label}: {$value}";
+
+            }
+
         }
 
-        if ($businessStage = $request->validated('business_stage')) {
-            $message = "Business stage: {$businessStage}\n\n{$message}";
+
+
+        if ($extraLines !== []) {
+
+            $message = implode("\n", $extraLines)."\n\n{$message}";
+
         }
 
-        if ($preferredContactMethod = $request->validated('preferred_contact_method')) {
-            $message = "Preferred contact method: {$preferredContactMethod}\n\n{$message}";
-        }
+
 
         $contact = Contact::query()->create([
+
             'site_key' => $siteKey,
-            'name' => $request->validated('name'),
-            'email' => $request->validated('email'),
-            'phone' => $request->validated('phone'),
+
+            'source_host' => strtolower($request->getHost()),
+
+            'name' => $data['name'],
+
+            'email' => $data['email'],
+
+            'phone' => $data['phone'] ?? null,
+
             'subject' => $subject,
+
             'message' => $message,
+
             'status' => ContactStatus::New,
+
+            'notification_status' => 'pending',
+
         ]);
+
+
 
         app(FormSubmissionLogger::class)->logContact($request, $siteKey, $contact->id);
 
-        $contactId = $contact->id;
-        $ownerEmails = owner_notification_emails($siteKey);
 
-        dispatch(function () use ($contactId, $ownerEmails): void {
+
+        $contactId = $contact->id;
+
+
+
+        dispatch(function () use ($contactId): void {
+
             $contact = Contact::query()->find($contactId);
 
+
+
             if (! $contact) {
+
                 return;
+
             }
 
-            if ($ownerEmails !== []) {
-                Mail::to($ownerEmails)->send(new ContactFormMail($contact));
-            }
 
-            Mail::to($contact->email)->send(new AutoReplyMail(
-                $contact->name,
-                $contact->site?->name ?? $contact->site_key,
-                'contact',
-                $contact,
-            ));
+
+            app(ContactNotificationService::class)->notifyAfterSave($contact);
+
         })->afterResponse();
 
+
+
         return redirect()
-            ->to(site_route('contact'))
+
+            ->to(site_route($redirectRoute))
+
             ->with('success', __('Thank you for your message. We will be in touch shortly.'));
+
     }
+
 }
+

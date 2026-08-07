@@ -37,7 +37,7 @@ class EnsureAdminSite
     view()->share('adminSiteKey', $siteKey);
     view()->share('adminSiteName', $this->registry->siteName($siteSlug));
     view()->share('adminModule', $module);
-    view()->share('adminModuleLabel', $module ? $this->registry->moduleLabel($module) : null);
+    view()->share('adminModuleLabel', $module ? $this->registry->moduleLabel($module, $siteKey) : null);
     view()->share('adminSites', $this->registry->sites());
 
     return $next($request);

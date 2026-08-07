@@ -7,13 +7,11 @@ use App\Enums\LeadStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Concerns\LoadsSiteContent;
 use App\Http\Requests\HomeLoanApplyRequest;
-use App\Mail\AutoReplyMail;
-use App\Mail\ContactFormMail;
 use App\Models\Contact;
 use App\Models\Lead;
+use App\Services\ContactNotificationService;
 use App\Services\FormSubmissionLogger;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Mail;
 
 class ApplyController extends Controller
 {
@@ -34,12 +32,14 @@ class ApplyController extends Controller
 
         $contact = Contact::query()->create([
             'site_key' => $siteKey,
+            'source_host' => strtolower($request->getHost()),
             'name' => $data['name'],
             'email' => $data['email'],
             'phone' => $data['phone'],
             'subject' => 'Home Loan Application — '.$data['loan_purpose'],
             'message' => implode("\n", $messageLines),
             'status' => ContactStatus::New,
+            'notification_status' => 'pending',
         ]);
 
         Lead::query()->create([
@@ -59,25 +59,15 @@ class ApplyController extends Controller
         app(FormSubmissionLogger::class)->logContact($request, $siteKey, $contact->id);
 
         $contactId = $contact->id;
-        $ownerEmails = owner_notification_emails($siteKey);
 
-        dispatch(function () use ($contactId, $ownerEmails): void {
+        dispatch(function () use ($contactId): void {
             $contact = Contact::query()->find($contactId);
 
             if (! $contact) {
                 return;
             }
 
-            if ($ownerEmails !== []) {
-                Mail::to($ownerEmails)->send(new ContactFormMail($contact));
-            }
-
-            Mail::to($contact->email)->send(new AutoReplyMail(
-                $contact->name,
-                $contact->site?->name ?? $contact->site_key,
-                'contact',
-                $contact,
-            ));
+            app(ContactNotificationService::class)->notifyAfterSave($contact);
         })->afterResponse();
 
         return redirect()

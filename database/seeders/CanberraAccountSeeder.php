@@ -15,31 +15,45 @@ class CanberraAccountSeeder extends Seeder
 
         $this->seedServices($siteKey, [
             [
-                'slug' => 'tax-returns-planning',
-                'title' => 'Tax Returns & Planning',
+                'slug' => 'taxation-advisory-compliance',
+                'title' => 'Taxation Advisory & Compliance',
                 'short_description' => 'Strategic tax planning and accurate return preparation for individuals and businesses.',
                 'full_description' => 'We deliver proactive tax planning, lodgement support, and year-round advice to minimise liability while maintaining full ATO compliance.',
                 'icon' => 'document',
             ],
             [
-                'slug' => 'business-accounting',
-                'title' => 'Business Accounting',
-                'short_description' => 'Complete accounting solutions for growing Australian businesses.',
-                'full_description' => 'From bookkeeping to management accounts, we keep your financial records accurate, timely, and decision-ready.',
-                'icon' => 'calculator',
-            ],
-            [
-                'slug' => 'smsf-specialist',
-                'title' => 'SMSF Specialist',
+                'slug' => 'self-managed-super-funds-smsf',
+                'title' => 'Self-Managed Super Funds (SMSF)',
                 'short_description' => 'Expert self-managed super fund setup, compliance, and administration.',
                 'full_description' => 'Our SMSF specialists manage setup, annual compliance, audits coordination, and strategic contribution planning.',
                 'icon' => 'shield',
             ],
             [
-                'slug' => 'compliance-advisory',
-                'title' => 'Compliance & Advisory',
-                'short_description' => 'Stay compliant with confidence through expert regulatory guidance.',
-                'full_description' => 'We help you navigate BAS, payroll, ASIC, and ATO obligations while advising on operational improvements.',
+                'slug' => 'business-advisory-growth-strategy',
+                'title' => 'Business Advisory & Growth Strategy',
+                'short_description' => 'Practical advisory support to help your business grow with confidence.',
+                'full_description' => 'From cash-flow planning to growth strategy, we help owners make clearer financial decisions.',
+                'icon' => 'chart',
+            ],
+            [
+                'slug' => 'accounting-financial-reporting',
+                'title' => 'Accounting & Financial Reporting',
+                'short_description' => 'Complete accounting solutions for growing Australian businesses.',
+                'full_description' => 'From bookkeeping to management accounts, we keep your financial records accurate, timely, and decision-ready.',
+                'icon' => 'calculator',
+            ],
+            [
+                'slug' => 'business-structuring-asset-protection',
+                'title' => 'Business Structuring & Asset Protection',
+                'short_description' => 'Structure your affairs for efficiency, compliance and protection.',
+                'full_description' => 'We advise on entity structures, ownership arrangements and asset-protection considerations.',
+                'icon' => 'building',
+            ],
+            [
+                'slug' => 'tax-planning-wealth-strategies',
+                'title' => 'Tax Planning & Wealth Strategies',
+                'short_description' => 'Forward-looking tax and wealth planning for individuals and families.',
+                'full_description' => 'Stay compliant with confidence through expert regulatory guidance and long-term tax strategy.',
                 'icon' => 'check',
             ],
         ]);
@@ -136,7 +150,7 @@ class CanberraAccountSeeder extends Seeder
         ]);
 
         $this->seedSettings($siteKey, [
-            'contact_email' => 'hello@canberraaccount.com',
+            'contact_email' => 'subash@canberraaccounts.com.au',
             'contact_phone' => '+61 2 6100 0001',
             'office_address' => 'Level 2, 45 Canberra Ave, Canberra ACT 2600',
         ]);

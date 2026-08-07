@@ -64,7 +64,7 @@ class MainSiteSeeder extends Seeder
             ],
             [
                 'question' => 'How do I contact the right specialist team?',
-                'answer' => 'Visit our contact page or reach out to Canberra Account, CBR Home Loan, or CBR Advisory directly through their dedicated websites.',
+                'answer' => 'Visit our contact page or reach out to Canberra Accountants, CBR Home Loan, or CBR Asset Finance directly through their dedicated websites.',
             ],
         ]);
 

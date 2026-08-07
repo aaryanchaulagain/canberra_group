@@ -7,6 +7,7 @@ use App\Support\EnquiryMailData;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -28,15 +29,17 @@ class ContactFormMail extends Mailable implements ShouldQueue
         $siteName = $this->enquiry->siteName();
 
         return new Envelope(
-            subject: __('[:site] New consultation enquiry :ref', [
+            subject: __('New :site Enquiry — :name', [
                 'site' => $siteName,
-                'ref' => $this->enquiry->reference(),
+                'name' => $this->contact->name,
             ]),
-            from: new \Illuminate\Mail\Mailables\Address(
+            from: new Address(
                 (string) config('mail.from.address'),
-                $siteName,
+                (string) (config('mail.from.name') ?: 'Canberra Financial Group'),
             ),
-            replyTo: [$this->contact->email],
+            replyTo: [
+                new Address($this->contact->email, $this->contact->name),
+            ],
         );
     }
 

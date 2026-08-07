@@ -12,7 +12,7 @@
             @if ($lead->employment_type)<div><dt class="text-slate-500">{{ __('Employment Type') }}</dt><dd>{{ $lead->employment_type }}</dd></div>@endif
             @if ($lead->property_price)<div><dt class="text-slate-500">{{ __('Property Price') }}</dt><dd>{{ $lead->property_price }}</dd></div>@endif
             @if ($lead->deposit_amount)<div><dt class="text-slate-500">{{ __('Deposit Amount') }}</dt><dd>{{ $lead->deposit_amount }}</dd></div>@endif
-            <div><dt class="text-slate-500">{{ __('Site') }}</dt><dd>{{ $lead->site_key }}</dd></div>
+            <div><dt class="text-slate-500">{{ __('Website') }}</dt><dd>{{ config("sites.sites.{$lead->site_key}.name") ?? $lead->site_key }}</dd></div>
             <div><dt class="text-slate-500">{{ __('Status') }}</dt><dd class="capitalize">{{ $lead->status->value }}</dd></div>
             <div class="sm:col-span-2"><dt class="text-slate-500">{{ __('Message') }}</dt><dd class="mt-1 whitespace-pre-wrap">{{ $lead->message ?: '—' }}</dd></div>
         </dl>

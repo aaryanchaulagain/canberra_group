@@ -32,17 +32,22 @@ class SubsiteRoutingTest extends TestCase
         $this->get('/homeloan/blogs')->assertOk();
         $this->get('/homeloan/faqs')->assertOk();
         $this->get('/homeloan/contact')->assertOk();
-        $this->get('/advisory')->assertOk();
-        $this->get('/advisory/about')->assertOk();
-        $this->get('/advisory/services')->assertOk();
-        $this->get('/advisory/services/business-advisory')->assertOk();
-        $this->get('/advisory/resources')->assertOk();
-        $this->get('/advisory/resources/how-to-improve-business-cash-flow')->assertOk();
-        $this->get('/advisory/team')->assertOk();
-        $this->get('/advisory/contact')->assertOk();
-        $this->get('/advisory/privacy-policy')->assertOk();
-        $this->get('/advisory/terms')->assertOk();
-        $this->get('/advisory/disclaimer')->assertOk();
+        $this->get('/asset-finance')->assertOk();
+        $this->get('/asset-finance/about')->assertOk();
+        $this->get('/asset-finance/services')->assertOk();
+        $this->get('/asset-finance/services/vehicle-finance')->assertOk();
+        $this->get('/asset-finance/industries')->assertOk();
+        $this->get('/asset-finance/why-choose-us')->assertOk();
+        $this->get('/asset-finance/resources')->assertOk();
+        $this->get('/asset-finance/resources/what-is-asset-finance')->assertOk();
+        $this->get('/asset-finance/quote')->assertOk();
+        $this->get('/asset-finance/team')->assertOk();
+        $this->get('/asset-finance/contact')->assertOk();
+        $this->get('/asset-finance/privacy-policy')->assertOk();
+        $this->get('/asset-finance/terms')->assertOk();
+        $this->get('/asset-finance/disclaimer')->assertOk();
+        $this->get('/advisory')->assertRedirect('/asset-finance');
+        $this->get('/advisory/about')->assertRedirect('/asset-finance/about');
     }
 
     public function test_wrong_site_prefix_returns_not_found(): void
@@ -57,36 +62,37 @@ class SubsiteRoutingTest extends TestCase
             'email' => 'test@example.com',
             'message' => 'Loan question',
             'hp_check' => '',
-        ]);
+        ])->assertSessionHasNoErrors()->assertRedirect();
 
         $this->assertDatabaseHas('contacts', ['site_key' => 'cbr-home-loan']);
         $this->assertDatabaseMissing('contacts', ['site_key' => 'main-site']);
     }
 
-    public function test_advisory_consultation_submission_is_scoped_with_business_details(): void
+    public function test_asset_finance_consultation_submission_is_scoped_with_business_details(): void
     {
-        $this->post('/advisory/contact', [
-            'name' => 'Business Owner',
-            'company' => 'Owner Co',
+        $this->post('/asset-finance/contact', [
+            'first_name' => 'Business',
+            'last_name' => 'Owner',
+            'business_name' => 'Owner Co',
             'email' => 'owner@example.com',
             'phone' => '0400000000',
-            'service_interested' => 'Cash Flow Planning',
-            'business_stage' => 'Growing business',
+            'asset_type' => 'Vehicle',
             'preferred_contact_method' => 'Email',
-            'message' => 'I need help with cash flow.',
+            'message' => 'I need help with vehicle finance.',
+            'privacy_consent' => '1',
             'hp_check' => '',
-        ])->assertRedirect();
+        ])->assertSessionHasNoErrors()->assertRedirect();
 
         $this->assertDatabaseHas('contacts', [
             'site_key' => 'cbr-advisory',
             'name' => 'Business Owner',
             'email' => 'owner@example.com',
-            'subject' => 'Cash Flow Planning',
+            'subject' => 'Vehicle',
         ]);
 
         $this->assertDatabaseHas('contacts', [
             'site_key' => 'cbr-advisory',
-            'message' => "Preferred contact method: Email\n\nBusiness stage: Growing business\n\nCompany: Owner Co\n\nI need help with cash flow.",
+            'message' => "Company: Owner Co\nAsset type: Vehicle\nPreferred contact method: Email\n\nI need help with vehicle finance.",
         ]);
     }
 }

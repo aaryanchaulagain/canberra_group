@@ -27,9 +27,9 @@ class SitemapRobotsTest extends TestCase
         $this->assertStringContainsString('/contact', $content);
         $this->assertStringContainsString('/account', $content);
         $this->assertStringContainsString('/homeloan', $content);
-        $this->assertStringContainsString('/advisory', $content);
+        $this->assertStringContainsString('/asset-finance', $content);
         $this->assertStringContainsString('/account/articles/', $content);
-        $this->assertStringContainsString('/advisory/blogs/', $content);
+        $this->assertStringContainsString('/asset-finance/resources/', $content);
         $this->assertStringContainsString('/account/services', $content);
     }
 

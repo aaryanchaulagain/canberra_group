@@ -17,3 +17,30 @@
 .site-navbar__cta {
     @apply hidden sm:inline-flex;
 }
+
+.site-navbar__touch-link {
+    @apply block min-h-14 rounded-xl px-2 py-3.5 lg:min-h-0 lg:rounded-none lg:px-0 lg:py-2;
+}
+
+.site-navbar__menu-btn {
+    @apply transition active:scale-[0.98];
+}
+
+.site-navbar__panel {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Lock body scroll while the mobile drawer is open */
+html.nav-drawer-open,
+html.nav-drawer-open body {
+    overflow: hidden;
+    touch-action: none;
+}
+
+@media (min-width: 1024px) {
+    html.nav-drawer-open,
+    html.nav-drawer-open body {
+        overflow: visible;
+        touch-action: auto;
+    }
+}

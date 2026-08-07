@@ -87,7 +87,14 @@
                 <div class="sm:col-span-2">
                     <label for="content" class="form-label">Article content</label>
                     <textarea id="content" name="content" class="form-textarea" rows="10" placeholder="Write the full article here...">{{ old('content', $article->content) }}</textarea>
-                    <p class="mt-1.5 text-xs text-slate-500">You can use basic HTML such as &lt;p&gt; and &lt;strong&gt; if needed.</p>
+                    <p class="mt-1.5 text-xs text-slate-500">You can use basic HTML such as &lt;p&gt;, &lt;h2&gt;, &lt;ul&gt; and &lt;strong&gt;. Scripts are stripped on save.</p>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="inline-flex items-center gap-2 text-sm font-medium text-navy-900">
+                        <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $article->is_featured))>
+                        Featured article (show in Resources featured section)
+                    </label>
                 </div>
             </div>
 

@@ -115,6 +115,8 @@ return [
 
             'theme_color' => '#0f172a',
 
+            'owner_notification_email' => env('MAIN_SITE_CONTACT_EMAIL', env('ADMIN_EMAIL')),
+
             'active' => env('SITE_MAIN_ACTIVE', true),
 
             'key_services' => [],
@@ -160,6 +162,11 @@ return [
             'logo' => 'images/canberra-account/logo.png',
 
             'theme_color' => '#1e40af',
+
+            'owner_notification_email' => env(
+                'CANBERRA_ACCOUNTS_CONTACT_EMAIL',
+                'subash@canberraaccounts.com.au'
+            ),
 
             'active' => env('SITE_ACCOUNT_ACTIVE', true),
 
@@ -215,6 +222,11 @@ return [
 
             'theme_color' => '#047857',
 
+            'owner_notification_email' => env(
+                'CBR_HOME_LOAN_CONTACT_EMAIL',
+                'admin@cbrhomeloans.com.au'
+            ),
+
             'active' => env('SITE_HOMELOAN_ACTIVE', true),
 
             'key_services' => [
@@ -257,41 +269,50 @@ return [
 
             'site_key' => 'cbr-advisory',
 
-            'name' => 'CBR Advisory',
+            'name' => 'CBR Asset Finance',
 
-            'domain' => env('SITE_ADVISORY_DOMAIN'),
+            'card_label' => 'CBR Asset Finance',
 
-            'subdomain' => env('SITE_ADVISORY_SUBDOMAIN', 'cbradvisory'),
+            'card_cta' => 'Explore Asset Finance',
 
-            'path_prefix' => 'advisory',
+            'domain' => env('SITE_ASSET_FINANCE_DOMAIN', env('SITE_ADVISORY_DOMAIN')),
+
+            'subdomain' => env('SITE_ASSET_FINANCE_SUBDOMAIN', env('SITE_ADVISORY_SUBDOMAIN', 'assetfinance')),
+
+            'path_prefix' => env('SITE_ASSET_FINANCE_PATH', 'asset-finance'),
 
             'logo' => 'images/cbr-advisory/logo.svg',
 
-            'theme_color' => '#c9a227',
+            'theme_color' => '#C99445',
 
-            'active' => env('SITE_ADVISORY_ACTIVE', true),
+            'owner_notification_email' => env(
+                'CBR_ASSET_FINANCE_CONTACT_EMAIL',
+                'admin@cbrhomeloans.com.au'
+            ),
+
+            'active' => env('SITE_ASSET_FINANCE_ACTIVE', env('SITE_ADVISORY_ACTIVE', true)),
 
             'key_services' => [
 
-                'Business Advisory',
+                'Vehicle Finance',
 
-                'Tax Advisory',
+                'Equipment Finance',
 
-                'Virtual CFO Services',
+                'Machinery Finance',
 
-                'Cash Flow Planning',
+                'Commercial Asset Finance',
 
             ],
 
             'seo' => [
 
-                'title' => 'Business Advisory Canberra | CBR Advisory',
+                'title' => 'Asset Finance Canberra | Vehicle & Equipment Finance | CBR Asset Finance',
 
-                'title_suffix' => ' | CBR Advisory',
+                'title_suffix' => ' | CBR Asset Finance',
 
-                'description' => 'Practical business advisory, tax advisory, cash flow planning, business structuring and virtual CFO support for Australian business owners.',
+                'description' => 'Flexible asset finance solutions for Australian businesses, professionals and individuals looking to acquire vehicles, equipment, machinery and other business assets.',
 
-                'keywords' => 'business advisory canberra, tax advisory, cash flow planning, virtual cfo, business structuring, growth strategy',
+                'keywords' => 'asset finance canberra, equipment finance canberra, vehicle finance canberra, machinery finance canberra, truck finance canberra, commercial vehicle finance ACT',
 
                 'og_image' => 'images/cbr-advisory/og.jpg',
 

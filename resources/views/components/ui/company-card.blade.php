@@ -11,6 +11,7 @@
     $description = site_config('seo.description', $key);
     $themeColor = site_config('theme_color', $key);
     $services = site_config('key_services', $key) ?? [];
+    $ctaLabel = site_config('card_cta', $key) ?? __('Visit Website');
     $logo = site_config('logo', $key);
     $hasLogo = is_string($logo) && is_file(public_path($logo));
     $initials = collect(explode(' ', $name))->map(fn ($w) => substr($w, 0, 1))->take(3)->join('');
@@ -81,7 +82,7 @@
         @endif
 
         <span class="company-card__cta {{ $isHero ? 'company-card__cta--hero' : '' }} mt-8 inline-flex w-full items-center justify-center gap-2 text-sm font-semibold">
-            {{ __('Visit Website') }}
+            {{ $ctaLabel }}
             <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
             </svg>

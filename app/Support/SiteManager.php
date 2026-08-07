@@ -10,6 +10,12 @@ class SiteManager
 {
     protected ?SiteKey $current = null;
 
+    /** @var array<string, array<string, mixed>>|null */
+    protected ?array $activeSitesCache = null;
+
+    /** @var array<string, string|null> */
+    protected array $hostForCache = [];
+
     public function setCurrent(SiteKey $site): void
     {
         $this->current = $site;
@@ -135,7 +141,7 @@ class SiteManager
      */
     public function activeSites(): array
     {
-        return collect(config('sites.sites', []))
+        return $this->activeSitesCache ??= collect(config('sites.sites', []))
             ->filter(fn (array $site): bool => (bool) ($site['active'] ?? true))
             ->all();
     }
@@ -156,15 +162,17 @@ class SiteManager
     }
 
     /**
-     * In local dev, serve the main site on 127.0.0.1 / localhost as well as the apex domain.
+     * In local/testing domain mode, serve the main site on 127.0.0.1 / localhost
+     * as well as the apex domain, and register cache-safe path dual routes.
      */
     public function servesMainSiteOnAnyHost(): bool
     {
-        return $this->usesDomainRouting() && app()->environment('local');
+        return $this->usesDomainRouting() && app()->environment(['local', 'testing']);
     }
 
     /**
-     * When browsing via 127.0.0.1 / localhost, optionally use path URLs (/account).
+     * In local domain mode, optionally emit path URLs (/account, /asset-finance)
+     * so subsite cards work before every subdomain is added to the hosts file.
      */
     public function usesLocalPathLinks(): bool
     {
@@ -172,11 +180,31 @@ class SiteManager
             return false;
         }
 
-        if (! $this->servesMainSiteOnAnyHost() || ! request()) {
+        if (! $this->servesMainSiteOnAnyHost()) {
             return false;
         }
 
-        return in_array(request()->getHost(), ['127.0.0.1', 'localhost'], true);
+        // Console / queue: prefer path links when the flag is on so generated
+        // emails and sitemaps match local browsing on 127.0.0.1.
+        if (! request()) {
+            return true;
+        }
+
+        $host = strtolower((string) request()->getHost());
+
+        return in_array($host, ['127.0.0.1', 'localhost', $this->baseDomain()], true);
+    }
+
+    /**
+     * Whether local dual-access path named routes exist (e.g. cbr-advisory.path.home).
+     */
+    public function hasLocalPathRouteVariant(SiteKey $site): bool
+    {
+        if ($site === SiteKey::MainSite) {
+            return false;
+        }
+
+        return \Illuminate\Support\Facades\Route::has($site->value.'.path.home');
     }
 
     public function absoluteUrl(string $host, string $path = '/'): string
@@ -226,24 +254,30 @@ class SiteManager
      */
     public function hostFor(SiteKey $site): ?string
     {
+        $cacheKey = $site->value;
+
+        if (array_key_exists($cacheKey, $this->hostForCache)) {
+            return $this->hostForCache[$cacheKey];
+        }
+
         if ($this->usesPathRouting()) {
-            return null;
+            return $this->hostForCache[$cacheKey] = null;
         }
 
         $config = $this->config($site);
         $customDomain = $this->normalizeHost($config['domain'] ?? null);
 
         if ($customDomain !== null) {
-            return $customDomain;
+            return $this->hostForCache[$cacheKey] = $customDomain;
         }
 
         if ($site === SiteKey::MainSite) {
-            return $this->baseDomain();
+            return $this->hostForCache[$cacheKey] = $this->baseDomain();
         }
 
         $subdomain = $config['subdomain'] ?? '';
 
-        return $subdomain !== ''
+        return $this->hostForCache[$cacheKey] = $subdomain !== ''
             ? "{$subdomain}.{$this->baseDomain()}"
             : $this->baseDomain();
     }

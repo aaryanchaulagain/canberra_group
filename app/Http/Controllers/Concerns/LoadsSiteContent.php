@@ -44,7 +44,7 @@ trait LoadsSiteContent
 
         $query = Article::query()
             ->forSite($siteKey)
-            ->published()
+            ->live()
             ->orderByDesc('published_at');
 
         if ($limit !== null) {
@@ -64,7 +64,8 @@ trait LoadsSiteContent
         $query = Testimonial::query()
             ->forSite($siteKey)
             ->published()
-            ->latest();
+            ->orderBy('display_order')
+            ->orderByDesc('created_at');
 
         if ($limit !== null) {
             $query->limit($limit);
@@ -160,7 +161,7 @@ trait LoadsSiteContent
 
         $query = Article::query()
             ->forSite($siteKey)
-            ->published()
+            ->live()
             ->orderByDesc('published_at');
 
         if ($search !== null && $search !== '') {

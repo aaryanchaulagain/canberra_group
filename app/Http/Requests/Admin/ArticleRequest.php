@@ -74,6 +74,7 @@ class ArticleRequest extends AdminSiteFormRequest
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string', 'max:1000'],
             'status' => ['required', Rule::enum(ContentStatus::class)],
+            'is_featured' => ['sometimes', 'boolean'],
             'published_at' => ['nullable', 'date'],
         ];
     }

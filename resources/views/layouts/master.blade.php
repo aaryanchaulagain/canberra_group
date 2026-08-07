@@ -40,6 +40,7 @@
     <meta name="twitter:image" content="{{ $seo['og_image'] }}">
 
     @stack('meta')
+    @yield('structured_data')
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

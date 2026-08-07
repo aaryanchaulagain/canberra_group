@@ -20,6 +20,7 @@ class ContactUpdateRequest extends FormRequest
     {
         return [
             'status' => ['required', Rule::enum(ContactStatus::class)],
+            'admin_notes' => ['nullable', 'string', 'max:5000'],
         ];
     }
 }

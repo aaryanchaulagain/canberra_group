@@ -93,18 +93,18 @@ class LeadFormTest extends TestCase
         ]);
     }
 
-    public function test_advisory_lead_form_works(): void
+    public function test_asset_finance_lead_form_works(): void
     {
-        $this->post('/advisory/lead', [
+        $this->post('/asset-finance/lead', [
             'name' => 'Alice Advisor',
             'email' => 'alice@example.com',
-            'service_type' => 'Advisory Enquiry',
+            'service_type' => 'Asset Finance Enquiry',
             'hp_check' => '',
         ])->assertRedirect();
 
         $this->assertDatabaseHas('leads', [
             'site_key' => 'cbr-advisory',
-            'service_type' => 'Advisory Enquiry',
+            'service_type' => 'Asset Finance Enquiry',
         ]);
     }
 

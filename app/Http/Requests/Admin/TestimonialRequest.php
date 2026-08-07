@@ -23,9 +23,11 @@ class TestimonialRequest extends AdminSiteFormRequest
             'position' => ['nullable', 'string', 'max:255'],
             'company' => ['nullable', 'string', 'max:255'],
             'review' => ['required', 'string', 'max:5000'],
-            'rating' => ['required', 'integer', 'min:1', 'max:5'],
-            'image' => ['nullable', 'image', 'max:4096'],
+            'rating' => ['nullable', 'integer', 'min:1', 'max:5'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'status' => ['required', Rule::enum(ContentStatus::class)],
+            'is_featured' => ['sometimes', 'boolean'],
+            'display_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
         ];
     }
 }

@@ -7,6 +7,7 @@ use App\Http\Controllers\Concerns\LoadsSiteContent;
 use App\Http\Controllers\Concerns\RendersSiteViews;
 use App\Models\Service;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Collection;
 
 class ServiceController extends Controller
 {
@@ -30,9 +31,32 @@ class ServiceController extends Controller
 
         return $this->siteView('service-details', [
             'service' => $record,
-            'relatedServices' => $this->publishedServices()
-                ->where('id', '!=', $record->id)
-                ->take(3),
+            'guide' => config('cbr-asset-finance.service_guides.'.$record->slug, []),
+            'relatedServices' => $this->relatedServicesFor($record),
         ]);
+    }
+
+    /**
+     * @return Collection<int, Service>
+     */
+    protected function relatedServicesFor(Service $service): Collection
+    {
+        $slugs = config('cbr-asset-finance.related_services.'.$service->slug, []);
+
+        if (! is_array($slugs) || $slugs === []) {
+            return $this->publishedServices()
+                ->where('id', '!=', $service->id)
+                ->take(3)
+                ->values();
+        }
+
+        $related = $this->publishedServices()
+            ->whereIn('slug', $slugs)
+            ->keyBy('slug');
+
+        return collect($slugs)
+            ->map(fn (string $slug) => $related->get($slug))
+            ->filter()
+            ->values();
     }
 }

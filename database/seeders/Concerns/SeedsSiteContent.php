@@ -138,6 +138,7 @@ trait SeedsSiteContent
                     'meta_title' => $article['meta_title'] ?? $article['title'],
                     'meta_description' => $article['meta_description'] ?? null,
                     'status' => ContentStatus::Published,
+                    'is_featured' => (bool) ($article['is_featured'] ?? false),
                     'published_at' => $article['published_at'] ?? now(),
                 ],
             );

@@ -23,7 +23,7 @@
                         @foreach ([
                             'Licensed professionals with deep Australian market expertise',
                             'Transparent advice with your best interests at heart',
-                            'Integrated services across accounting, lending, and advisory',
+                            'Integrated services across accounting, home lending and asset finance',
                             'Long-term relationships built on integrity and results',
                         ] as $item)
                             <li class="flex gap-3 text-sm text-slate-700">
